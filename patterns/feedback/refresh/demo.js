@@ -1,21 +1,20 @@
 source.textContent = bindRefresh.toString()
 const controls = demo.querySelector('form')
 const palettes = [
-  ['海风来信', '#153F56', '#168B89', '#9BDECA', '#FFF1C9', '#FF8157'],
-  ['暮色漫游', '#29265B', '#7162C5', '#C1B5F5', '#FFD8C5', '#FF725E'],
-  ['山间茶室', '#163E35', '#51805E', '#BBD693', '#FFF4CF', '#F3AC42'],
-  ['晴空航线', '#12366D', '#2877CA', '#88CEFA', '#FFF2DA', '#FFC340'],
-  ['桃子汽水', '#68234F', '#CE5172', '#FFA499', '#FFEAC5', '#FF623C'],
+  ['墨与纸', '#191919', '#505050', '#969696', '#D6D6D6', '#F5F5F5'],
+  ['薄雾', '#35404A', '#707B84', '#9EA6AC', '#C8CED2', '#EAEDEF'],
+  ['陶土', '#422F28', '#775F52', '#B39B89', '#D7C8B9', '#F4EFE8'],
+  ['松林', '#223630', '#486158', '#82988C', '#B8C6BE', '#EBF0ED'],
+  ['暮色', '#302E36', '#5B5965', '#928F9E', '#CDCBD4', '#F0EFF4'],
 ]
 let current = 0
 
 function showPalette(index) {
   const [name, ...colors] = palettes[index]
-  const swatches = colors.map((hex, i) => {
+  const swatches = colors.map((hex) => {
     const item = document.createElement('li')
     item.textContent = hex
     item.style.setProperty('--color', hex)
-    demo.style.setProperty('--c' + (i + 1), hex)
     return item
   })
   document.querySelector('#palette-name').textContent = name

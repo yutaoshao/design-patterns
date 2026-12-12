@@ -1,25 +1,20 @@
 .stage {
-  background: #e6e7f9;
+  background: var(--side);
+  border: 1px solid var(--line);
   position: relative;
   height: clamp(424px, 56vh, 640px);
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 16px;
-}
-.art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  border-radius: 14px;
 }
 .sheet {
   position: relative;
   padding: 26px 30px 34px;
   width: min(720px, 80%);
   background: var(--panel);
-  border-radius: 18px;
-  box-shadow: 0 20px 52px -20px #211f5544;
+  border: 1px solid var(--line);
+  border-radius: 14px;
 }
 .row,
 .line,
@@ -33,11 +28,6 @@
 }
 .row h2 {
   margin-right: auto;
-}
-.line svg {
-  width: 80px;
-  height: 80px;
-  border-radius: 12px;
 }
 
 small,
@@ -75,11 +65,9 @@ label {
   z-index: 3;
   padding: 7px;
   background: var(--panel);
-  border-radius: 17px;
-  box-shadow:
-    0 9px 34px -7px #15193238,
-    0 2px 5px #1519320c,
-    0 0 0 1px #1c243112;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .14);
   width: 216px;
   animation: appear 0.14s ease-out;
 }
@@ -88,7 +76,7 @@ label {
   width: 100%;
   height: 42px;
   justify-content: flex-start;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   gap: 11px;
   display: flex;
@@ -118,7 +106,7 @@ label {
 hr {
   margin: 6px 10px;
   border: none;
-  border-top: 1px solid #e6e6e9;
+  border-top: 1px solid var(--line);
 }
 .label {
   padding: 7px 12px;
@@ -129,21 +117,21 @@ hr {
 #tip {
   position: fixed;
   z-index: 5;
-  background: #141416;
-  box-shadow: 0 6px 20px #1414162b;
-  color: white;
+  background: var(--ink);
+  box-shadow: 0 4px 16px rgb(0 0 0 / .15);
+  color: var(--paper);
   padding: 8px 15px;
-  border-radius: 22px;
+  border-radius: 9px;
   max-width: 260px;
   font-size: 14px;
   animation: appear 0.12s ease-out;
 }
 #actions {
-  background: #21212a;
-  color: white;
+  background: var(--ink);
+  color: var(--paper);
 }
 #actions:hover {
-  background: #363645;
+  background: color-mix(in srgb, var(--ink) 85%, var(--paper));
 }
 #sub {
   width: 174px;
@@ -153,7 +141,7 @@ hr {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #5144e6;
+  background: var(--ink);
   margin-left: auto;
 }
 @keyframes appear {
@@ -176,25 +164,9 @@ hr {
   height: auto;
   flex: 1;
 }
-#expand-demo {
-  background: #ffffffda;
-}
-#expand-demo:hover:not(:disabled) {
-  background: white;
-}
 
 .layer button {
   color: var(--ink);
-}
-.layer hr {
-  border-color: var(--line);
-}
-.dark #actions {
-  background: #574ed6;
-}
-.dark #tip {
-  background: #fafafa;
-  color: #202023;
 }
 #demo .status {
   padding-inline: 20px;
@@ -204,7 +176,4 @@ hr {
 }
 #demo .layer {
   max-height: calc(100vh - 20px);
-}
-#demo #sub button[aria-checked='true']::after {
-  background: var(--accent);
 }

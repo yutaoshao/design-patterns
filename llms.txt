@@ -8,6 +8,10 @@
 
 - [如何选择、组合和验证模式](https://yutaoshao.github.io/design-patterns/docs/integration.md)
 
+## 基础设计规范
+
+- [极简中性](https://yutaoshao.github.io/design-patterns/docs/DESIGN.md): 黑白灰、深浅主题、颜色、排版、间距、圆角、阴影、图标、动效与验收。统一风格时先读此文。
+
 ## 画布与图形
 
 - [画布缩放与平移](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/README.md): 我想滚轮放大路线图，再拖到其他地方看细节，最后能一键恢复全图。 放大 缩小 拖拽 拖动 平移 滚轮 路线图 海岛 组合 恢复全图 大图 查看图片 pan zoom Pan and Zoom

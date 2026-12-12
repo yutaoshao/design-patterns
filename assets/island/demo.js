@@ -1,14 +1,6 @@
 document.querySelector('#demo').insertAdjacentHTML(
   'afterbegin',
   `<section class="stage">
-<svg class="scene" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a6e0d3"/><stop offset=".8" stop-color="#fff0c5"/></linearGradient></defs>
-<rect width="1200" height="480" fill="url(#sky)"/><circle cx="110" cy="130" r="59" fill="#ff875b"/>
-<path fill="#83cbba" d="M0 278Q200 130 570 272T1200 160V480H0"/>
-<path fill="#268f8d" d="M0 210Q240 410 600 314T1200 260V480H0"/>
-<path fill="#206776" d="M0 365Q270 250 570 376T1200 290V480H0"/>
-<path fill="#173e56" d="M0 344Q290 508 600 410T1200 418V480H0"/>
-</svg>
 <div class="card">
 <div class="row"><div><h2>海岛漫游</h2><small>沿海线与山林线 · 8 个站点</small></div>
 <button id="open" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4 3 7v14l6-3 6 3 6-3V4l-6 3-6-3Zm0 0v14m6-11v14"/></svg>查看路线图</button></div>
@@ -19,7 +11,7 @@ document.querySelector('#demo').insertAdjacentHTML(
 <div class="row"><h2 id="title">海岛漫游 · 路线图</h2>
 <div class="tools"><button id="minus" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><output id="percent">100%</output><button id="plus" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="fit">适应窗口</button><button id="exit-route" aria-label="关闭" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div>
 <div id="view" tabindex="0" aria-label="路线图，可用方向键平移，加减键缩放"><svg id="map" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-label="从渡口出发，经两条路线汇合到灯塔">
-<g stroke-width="5" fill="none"><path stroke="#168b89" d="M100 170H190Q216 170 216 144V96Q216 70 242 70H878Q904 70 904 96V144Q904 170 930 170H1020"/><path stroke="#e28149" d="M100 170H190Q216 170 216 196V244Q216 270 242 270H878Q904 270 904 244V196Q904 170 930 170H1020"/></g>
+<g stroke-width="5" fill="none"><path class="route-coast" d="M100 170H190Q216 170 216 144V96Q216 70 242 70H878Q904 70 904 96V144Q904 170 930 170H1020"/><path class="route-forest" d="M100 170H190Q216 170 216 196V244Q216 270 242 270H878Q904 270 904 244V196Q904 170 930 170H1020"/></g>
 </svg></div>
 <small>滚轮围绕光标缩放 · 按住拖动或用方向键平移 · 双击画布恢复全图</small>
 </dialog>
@@ -51,10 +43,9 @@ const points = [
   ],
 ]
 for (const [x, y, name, d] of points) {
-  const c = y === 70 ? '#087770' : y === 270 ? '#ae511f' : '#354871'
   map.insertAdjacentHTML(
     'beforeend',
-    `<g transform="translate(${x} ${y})"><rect x="-87" y="-39" width="174" height="78" rx="16" fill="white" stroke="${c}" stroke-width="2"/><circle cx="-50" r="22" fill="${c}" fill-opacity=".11"/><path transform="translate(-62 -12)" d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="-14" y="8" font-size="23" font-weight="600" fill="#233546">${name}</text></g>`,
+    `<g transform="translate(${x} ${y})"><rect x="-87" y="-39" width="174" height="78" rx="16" class="route-stop" stroke-width="2"/><circle cx="-50" r="22" class="route-icon-bg"/><path transform="translate(-62 -12)" d="${d}" fill="none" class="route-icon" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="-14" y="8" font-size="23" font-weight="600" class="route-label">${name}</text></g>`,
   )
 }
 const mini = map.cloneNode(true)

@@ -94,7 +94,7 @@
     }
     $('notice').textContent = '按 Enter 保存，按 Esc 取消。'
   }
-  function make(values, i) {
+  function make(values) {
     const [name, title, intro, file, content] = values
     const row = document.createElement('div')
     row.className = 'folder'
@@ -107,7 +107,7 @@
       icon('dots') +
       '</button>'
     const [main, edit, more] = row.children
-    const n = { name, title, intro, file, content, row, main, edit, more, i }
+    const n = { name, title, intro, file, content, row, main, edit, more }
     main.onclick = () => {
       current = n
       render()
@@ -146,7 +146,7 @@
     $('local').dataset.tip =
       '示例路径 · 笔记 / ' + current.name + ' / ' + current.file
     $('web').dataset.tip = $('web').href
-    $('cover').style.filter = 'hue-rotate(' + current.i * 70 + 'deg)'
+    $('meta').textContent = current.name + '  ·  今天 18:30 更新'
     $('star').innerHTML = icon('starIcon') + (current.star ? '已收藏' : '收藏')
     $('star').setAttribute('aria-pressed', !!current.star)
     $('read').textContent = current.read ? '标为未读' : '标为已读'

@@ -10,6 +10,7 @@
 请读取 https://yutaoshao.github.io/design-patterns/llms.txt
 用我的描述查找相关模式，打开匹配的 Markdown 规范，检查适用和不适用的情况。
 先用日常语言说明准备采用的交互。遵循我项目里的组件、样式和操作约定。
+如果我要求统一风格，请先读取索引中的「基础设计规范」，采用极简中性主题。
 按各自的验收清单验证，告诉我如何体验、哪些已经通过、哪些还没有验证。
 
 我的需求是点按钮后弹出一张图，可以放大拖动，点灰色区域就关掉。
@@ -18,6 +19,8 @@
 这个例子可以组合「弹窗缩放过渡」「画布缩放与平移」「遮罩点击关闭」。例如，拖动图片时在窗外松手，图片应保持打开。若助手无法联网，可直接附上[完整规范](llms-full.txt)。
 
 [在线索引](https://yutaoshao.github.io/design-patterns/llms.txt) · [完整规范](https://yutaoshao.github.io/design-patterns/llms-full.txt) · [Agent 接入指南](docs/integration.md)
+
+[基础设计规范（极简中性）](docs/DESIGN.md) 定义浅色和深色主题、排版、留白、图标与状态反馈。可以直接告诉 AI「按图鉴的极简中性规范统一这个页面」。只借用交互时，保留项目现有的视觉风格。
 
 ## 按需求找示例
 
@@ -52,9 +55,9 @@ git config --local core.hooksPath .githooks
 ```
 
 1. 参考 [刷新反馈](patterns/feedback/refresh/README.md)，在 `patterns/<分类>/<名称>/` 新建目录。用小写英文和短横线命名。编写 README、独立实现、演示页面与脚本，提供预览图。只使用虚构数据和允许公开的素材。
-2. 以条目的 README 为规范正文。保留示例的标题、单行引用、四个元数据字段和七个章节。ID 对应目录。交互规范逐行使用 `- **短标签** 纯文本规则`。相关资源使用相对路径的 Markdown 链接，包含页面、实现、预览图和关联模式。
+2. 公共视觉规则维护在 `docs/DESIGN.md`，生成器会同步到 AI 入口和完整文档。以条目的 README 为规范正文。保留示例的标题、单行引用、四个元数据字段和七个章节。ID 对应目录。交互规范逐行使用 `- **短标签** 纯文本规则`。相关资源使用相对路径的 Markdown 链接，包含页面、实现、预览图和关联模式。
 3. 复用已有页面结构，保留 `#spec` 内的 `<dl>`。运行 `python3 scripts/generate.py` 预览生成结果，检查目录搜索、键盘、深浅主题、减少动态效果及 1366 和 1920 像素下的行为。
 4. 暂存条目的完整文件。启用钩子后，提交会从暂存区自动更新两份 AI 文档、本站目录、上表和对应页面的交互规范。生成区域不要手改。存在冲突的未暂存编辑时会停止提交。
 5. 使用 `python3 scripts/generate.py --check` 检查一致性，用 `python3 scripts/test_generation.py` 在临时仓库验证真实提交。GitHub Actions 在推送和拉取请求时复查，不代写提交。网页编辑或未安装钩子的环境需要先运行生成命令并提交产物。
 
-[产品定位](docs/PRODUCT.md) · [展示约定](docs/DESIGN.md) · [MIT 许可证](LICENSE)
+[产品定位](docs/PRODUCT.md) · [MIT 许可证](LICENSE)

@@ -87,7 +87,9 @@ def generate(root):
     entries, groups, outputs = [], {}, {}
     rows = ["", "| 分类 | 演示 | 我想要的效果 | 本地文档 |", "| --- | --- | --- | --- |"]
     guide = (root / 'docs/integration.md').read_text().strip()
-    full = ['# 交互图鉴 · 完整交互规范', guide]
+    design = (root / 'docs/DESIGN.md').read_text().strip()
+    require(design, '基础设计规范 docs/DESIGN.md 不能为空')
+    full = ['# 交互图鉴 · 完整交互规范', guide, design]
     folders = sorted(p for p in (root / 'patterns').glob('*/*') if p.is_dir())
     require(folders, '未找到设计模式')
     for folder in folders:
@@ -106,7 +108,9 @@ def generate(root):
     index = ['# 交互图鉴 · Design Patterns',
              '> 面向 AI 编程助手的中文交互设计模式库。按用户的日常描述选取可组合的行为规范。',
              '先判断适用条件和例外，按需读取条目。沿用目标项目组件和视觉风格，按验收清单验证。示例数据与计时只用于演示。',
-             '## 接入指南', f'- [如何选择、组合和验证模式]({SITE}docs/integration.md)']
+             '## 接入指南', f'- [如何选择、组合和验证模式]({SITE}docs/integration.md)',
+             '## 基础设计规范',
+             f'- [极简中性]({SITE}docs/DESIGN.md): 黑白灰、深浅主题、颜色、排版、间距、圆角、阴影、图标、动效与验收。统一风格时先读此文。']
     for name, lines in groups.items():
         index.extend(['## ' + name, '\n'.join(lines)])
     index.extend(['## Optional', f'- [完整规范]({SITE}llms-full.txt): 需要离线阅读或跨模式比较时使用。'])

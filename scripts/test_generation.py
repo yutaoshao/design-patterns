@@ -36,6 +36,15 @@ def exercise(root):
     check()
     git('add', '.')
     git('commit', '-qm', 'baseline')
+    design = root / 'docs/DESIGN.md'
+    assert 'docs/DESIGN.md' in (root / 'llms.txt').read_text()
+    assert design.read_text().strip() in (root / 'llms-full.txt').read_text()
+    design.write_text(design.read_text() + '\n基础规范更新测试\n')
+    git('add', 'docs/DESIGN.md')
+    assert 'llms-full.txt' in check(fails=True)
+    git('commit', '-qm', 'update foundations')
+    assert '基础规范更新测试' in git('show', 'HEAD:llms-full.txt')
+    check()
     item = root / 'patterns/feedback/test-refresh'
     shutil.copytree(root / 'patterns/feedback/refresh', item)
     doc = item / 'README.md'
@@ -70,7 +79,7 @@ def exercise(root):
     git('commit', '-qm', 'remove the test pattern')
     check()
     assert not git('diff', '--stat', 'HEAD~3', 'HEAD')
-    print('通过：模式增删改、部分暂存、链接校验、冲突保护和可重复生成')
+    print('通过：基础规范同步、模式增删改、部分暂存、链接校验、冲突保护和可重复生成')
 
 
 if __name__ == '__main__':

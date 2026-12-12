@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="从左侧文件夹移到编辑图标，再试试右侧的收藏按钮、蓝色链接和编辑记录。"
+      content="把鼠标移到文件夹、按钮或链接上，观察它们如何回应。"
     />
     <title>悬停反馈 · 交互图鉴</title>
     <link rel="icon" href="../../../assets/mark.svg" />
@@ -16,38 +16,14 @@
         font-size: 14px;
         font-weight: 500;
       }
-      .intro {
-        padding: 27px 0 24px;
-      }
-      .intro p {
-        margin-top: 8px;
-      }
-      .stage {
-        position: relative;
-        display: grid;
-        place-items: center;
-        background: #d7e9e7;
-        border-radius: 17px;
-        padding: clamp(36px, 6vh, 76px) 4%;
-      }
-      .dark .stage {
-        background: #253d41;
-      }
+      .stage { display:grid; place-items:center }
       .window {
-        width: min(960px, 100%);
-        display: grid;
-        grid-template-columns: 28% 1fr;
-        box-shadow:
-          0 18px 48px -16px #1e494a44,
-          0 3px 12px #15323208;
-        background: var(--panel);
-        border-radius: 17px;
+        width:100%; display:grid; grid-template-columns:26% 1fr;
+        border:1px solid var(--line); border-radius:14px;
       }
       aside {
-        padding: 25px 13px;
-        background: color-mix(in srgb, var(--panel) 96%, #678282);
-        border-radius: 17px 0 0 17px;
-        border-right: 1px solid var(--line);
+        border-radius:14px 0 0 14px; background:var(--side);
+        border-right:1px solid var(--line); padding:30px 14px;
       }
       aside h2 {
         margin: 0 0 14px 13px;
@@ -97,7 +73,7 @@
       .folder .main {
         justify-content: start;
         padding: 0;
-        font-size: 15px;
+        font-size: 14px;
         height: 43px;
         min-width: 0;
         flex: 1;
@@ -123,7 +99,7 @@
       }
       article {
         min-width: 0;
-        padding: 27px 36px;
+        padding: clamp(32px,5vh,60px) 7%;
       }
       .row,
       .feedback,
@@ -139,13 +115,15 @@
         font-size: 24px;
         letter-spacing: -0.02em;
       }
-      #cover {
-        width: 100%;
-        height: clamp(105px, 15vh, 185px);
-        display: block;
-        margin: 17px 0 16px;
-        border-radius: 10px;
-      }
+      #meta { color:var(--muted); font-size:13px; margin:4px 0 23px; white-space:pre-wrap }
+      article p + .row { margin-top:26px; padding-top:14px; border-top:1px solid var(--line) }
+      .folder .main[aria-current=true] { font-weight:550 }
+      .choices { gap:3px }
+      .feedback button { font-size:13px; color:var(--muted) }
+      #expand-demo { position:static; width:32px; height:32px; border:0; background:none }
+      .dark #tip { background:#eee; color:#222 }
+      #viewer .window { max-width:1150px }
+
       article p {
         font-size: 16px;
         color: var(--ink);
@@ -180,13 +158,13 @@
         color: var(--muted);
         padding: 0 2px;
         font-weight: 400;
-        font-size: 15px;
+        font-size: 14px;
       }
       .quiet:is(:hover, :focus-visible) {
         color: var(--ink);
       }
       #record {
-        margin-top: 12px;
+        margin-top: 0;
         gap: 6px;
       }
       #record svg {
@@ -207,6 +185,7 @@
         margin: 0;
       }
       #star {
+        height:34px;
         border: 1px solid var(--line);
         transition:
           background var(--speed),
@@ -222,12 +201,12 @@
         box-shadow: none;
       }
       #star[aria-pressed='true'] svg {
-        fill: #f2be50;
-        stroke: #a57318;
+        fill: currentColor;
+        stroke: currentColor;
       }
       .feedback {
         font-size: 14px;
-        padding: 17px 2px;
+        padding: 13px 0 15px;
         justify-content: space-between;
         color: var(--muted);
         border-bottom: 1px solid var(--line);
@@ -248,8 +227,8 @@
       }
       #tip {
         font-size: 14px;
-        border-radius: 19px;
-        background: #141417;
+        border-radius: 9px;
+        background: #141414;
         color: white;
         padding: 7px 15px;
         box-shadow: 0 5px 16px #16152624;
@@ -269,7 +248,7 @@
         width: 165px;
         justify-content: flex-start;
         gap: 12px;
-        font-size: 15px;
+        font-size: 14px;
       }
       #rename {
         width: 100%;
@@ -301,13 +280,13 @@
 
       #viewer .stage {
         flex: 1;
-        border-radius: 0;
+        padding:5vw;
       }
       #viewer .feedback {
         padding-inline: 24px;
       }
       .feedback {
-        border-top: 1px solid var(--line);
+        border-top: 0;
       }
       #notice:empty {
         display: none;
@@ -410,7 +389,7 @@
         <div>
           <h1>悬停反馈 <span lang="en">Hover States</span></h1>
           <p>
-            从左侧文件夹移到编辑图标，再试试右侧的收藏按钮、蓝色链接和编辑记录。
+            把鼠标移到文件夹、按钮或链接上，观察它们如何回应。
           </p>
         </div>
         <button class="outline" id="copy-spec">
@@ -420,9 +399,6 @@
 
       <section id="demo" aria-label="悬停反馈演示">
         <div class="stage">
-          <button id="expand-demo" aria-label="展开演示" title="展开演示">
-            <svg aria-hidden="true"><use href="#expand" /></svg>
-          </button>
           <div class="window">
             <aside>
               <h2>笔记目录</h2>
@@ -437,35 +413,7 @@
                   data-note="背景加深，轻微投影。按下时按钮稍微收缩。"
                 ></button>
               </div>
-              <svg
-                id="cover"
-                viewBox="0 0 600 132"
-                preserveAspectRatio="xMidYMid slice"
-                role="img"
-                aria-label="海湾落日插画"
-              >
-                <defs>
-                  <linearGradient id="sky" x2="0" y2="1">
-                    <stop stop-color="#bfe2de" />
-                    <stop offset="1" stop-color="#fff1cf" />
-                  </linearGradient>
-                </defs>
-                <path fill="url(#sky)" d="M0 0h600v132H0z" />
-                <circle cx="428" cy="56" r="32" fill="#ff895f" />
-                <path
-                  fill="#92c9bd"
-                  d="M0 55Q120 6 245 68T480 65Q544 42 600 47V132H0"
-                />
-                <path
-                  fill="#55a69e"
-                  d="M0 40Q105 38 218 84T440 90Q570 59 600 75V132H0"
-                />
-                <path
-                  fill="#287a78"
-                  d="M0 82Q113 59 237 102T476 92Q550 81 600 100V132H0"
-                />
-                <path fill="#184857" d="M0 85Q210 147 384 112T600 114V132H0" />
-              </svg>
+              <div id="meta"></div>
               <p id="intro"></p>
               <p>
                 随手记在
@@ -475,7 +423,7 @@
                   data-kind="文件链接"
                   data-note="虚线下划线，停留后显示示例路径。"
                 ></a
-                >，配色参考了
+                >，排版参考了
                 <a
                   href="../../../index.html"
                   target="_blank"
@@ -517,7 +465,11 @@
           <div id="live"></div>
           <div class="choices">
             <button id="slow" aria-pressed="false">慢放反馈</button
-            ><button id="reset">重置</button>
+            ><button id="reset"><svg aria-hidden="true"><use href="#resetIcon"/></svg>重置</button>
+          <button id="expand-demo" aria-label="展开演示" title="展开演示">
+            <svg aria-hidden="true"><use href="#expand" /></svg>
+          </button>
+
           </div>
         </div>
         <div role="status" id="notice"></div>

@@ -1,24 +1,14 @@
-.pattern-board {
-  --scene-base:#f3e5f2;
-  --scene-light:#faf1dc;
-  --scene-ink:#432338;
-  --scene-accent:#773d62;
-  --scene-muted:#66445b;
-  --scene-line:#eadce5;
-}
-.pattern-stage { grid-template-columns:minmax(155px, .55fr) minmax(0, 1.45fr); }
-.movie-card { padding:16px; justify-self:start; }
-.movie-card-narrow { max-width:360px; }
+.movie-card { justify-self:start; }
+.movie-card-narrow { max-width:380px; padding-inline:28px; }
 .movie-head { display:flex; gap:6px 14px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
 .movie-arrows button[aria-disabled=true] { cursor:default; opacity:.43; }
-.movie-arrows button[aria-disabled=false] { color:var(--scene-accent); border-color:var(--scene-accent); }
-#movie-times { overflow-x:auto; border:1px solid var(--scene-line); border-radius:8px; }
+.movie-arrows button[aria-disabled=false] { color:var(--ink); border-color:var(--line); }
+#movie-times { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
 #movie-times table { width:100%; min-width:740px; border-spacing:0; font-size:13px; }
-#movie-times :is(th,td) { padding:10px 11px; white-space:nowrap; text-align:start; border-block-end:1px solid var(--scene-line); }
-#movie-times thead { background:#f4eaf2; }
+#movie-times :is(th,td) { padding:10px 11px; white-space:nowrap; text-align:start; border-block-end:1px solid var(--line); }
+#movie-times thead { background:var(--side); }
 #movie-times tbody tr:last-child :is(th,td) { border-block-end:0; }
-#movie-times tr > :first-child { position:sticky; inset-inline-start:0; background:#f9edf6; border-inline-end:1px solid #d8c3d1; }
-#movie-times tbody tr:nth-child(even) { background:#f8f3f6; }
-@media (max-width:850px) {
-  .pattern-stage { grid-template-columns:minmax(0, 1fr); }
-}
+#movie-times tr > :first-child { position:sticky; inset-inline-start:0; background:var(--panel); border-inline-end:1px solid var(--line); }
+#movie-times thead tr > :first-child,
+#movie-times tbody tr:nth-child(even),
+#movie-times tbody tr:nth-child(even) > :first-child { background:var(--side); }

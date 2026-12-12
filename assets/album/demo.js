@@ -1,19 +1,11 @@
 document.querySelector('#demo').insertAdjacentHTML(
   'afterbegin',
-  `<div class="stage"><button id="expand-demo" title="展开演示" aria-label="展开演示" style="z-index:1"><svg aria-hidden="true"><use href="#expand"/></svg></button>
-<svg class="art" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5d9fd"/><stop offset=".7" stop-color="#ffe7d2"/></linearGradient></defs>
-<path d="M0 0h1200v520H0z" fill="url(#sky)"/><circle cx="120" cy="142" r="61" fill="#ffad75"/>
-<path fill="#bab2df" d="M0 268Q210 156 570 282T1200 152V520H0"/>
-<path fill="#888dcc" d="M0 233Q240 440 600 354T1200 290V520H0"/>
-<path fill="#555998" d="M0 395Q270 280 570 406T1200 340V520H0"/>
-<path fill="#353968" d="M0 394Q290 558 600 460T1200 448V520H0"/>
-</svg>
+  `<div class="stage"><button id="expand-demo" title="展开演示" aria-label="展开演示"><svg aria-hidden="true"><use href="#expand"/></svg></button>
 <section class="sheet">
 <div class="row"><h2>我的相册</h2>
 <button class="outline" id="storage" aria-expanded="false" aria-controls="usage" data-icon="storage">存储用量</button>
 <button id="actions" aria-expanded="false" aria-haspopup="menu" aria-controls="menu" data-icon="more">更多操作</button></div>
-<div class="line"><svg viewBox="0 0 80 80" aria-hidden="true"><path fill="#ffd9c2" d="M0 0h80v80H0z"/><circle cx="26" cy="29" r="15" fill="#ff835f"/><path fill="#7781bd" d="M0 40Q25 55 80 27V80H0"/><path fill="#373963" d="M0 65Q37 37 80 58V80H0"/></svg>
+<div class="line">
 <label><small>相册名称</small><input id="name" maxlength="30" value="落日收藏集" autocomplete="off"></label></div>
 </section></div>
 <div class="status"><span id="state" role="status"></span><button id="restart" data-icon="reset">重置演示</button></div>
