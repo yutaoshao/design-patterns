@@ -18,6 +18,16 @@
 4. 按验收清单测试实际页面。把清单中的虚构对象和演示按钮替换为目标系统的真实控件，保留预期行为。组合多个模式时补测它们的交界处，尤其是焦点、键盘、快速连续操作、错误恢复和减少动态效果。
 5. 交付时列出采用的模式、可复现操作与结果、未验证项。只报告实际执行的验证。
 
+## 基础光标规则
+
+按指针所在区域的实际功能选择系统光标。无需自定义图片，操作系统与浏览器决定具体外观。
+
+- 箭头 `cursor: default` 用于普通区域和只读信息。仅因悬停显示补充说明，不代表可以点击。
+- 手型 `cursor: pointer` 用于可点击的按钮、链接和菜单项。图标、文字和内边距应共享同一命中区。禁用时不要暗示仍可操作。
+- I 字 `cursor: text` 用于可输入文字的区域，保留原生输入和文本选择行为。不要将整个外层容器都设为文本光标。
+
+检查时依次移动到只读行、菜单项的图标与留白、输入框内，确认光标与实际动作一致。键盘仍应有可见焦点和明确名称。画布拖动等专门手势沿用各自的反馈。
+
 ## 示例
 
 “点一下转圈，结束后告诉我好了。” 如果操作只重新取数，选 feedback/refresh。如果操作会新建或保存数据，选 feedback/submit-feedback，并确认重复提交的处理方式。
@@ -25,6 +35,8 @@
 “点开看大图，放大后能拖，点旁边关掉。” 组合 dialogs/zoom、canvas/pan-zoom 和 dialogs/backdrop。鼠标从画布内按下、拖到遮罩松开时应保留弹窗。单击遮罩才关闭。若弹窗中还有未保存的修改，先明确如何保留输入。
 
 “关掉这一组，过会儿再开。” 如果关掉后不再提交该组字段，选 forms/field-group。若只想收起内容继续查看当前步骤，参考 navigation/progress-disclosure，不能擅自禁用字段。
+
+“点一下弹出一个小窗口，移上去显示解释。” 如果以查看信息为主，组合 overlays/popover 与 overlays/tooltip。如果以执行命令为主，选择 overlays/menu，需要向旁边展开时再组合 overlays/submenu。同一行有子菜单时不要叠加文字提示。
 
 ---
 
@@ -479,3 +491,200 @@
 - [演示样式](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/demo.css)
 - [效果预览](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/preview.png)
 - [相关模式 · 提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/README.md)
+
+---
+
+# 操作菜单
+
+> 我想把几项操作收进一个小菜单，图标旁只放一行字。
+
+- ID：overlays/menu
+- 分类：浮层与菜单
+- 英文名：Action menu
+- 关键词：下拉菜单 更多操作 图标 分组 分隔线 dropdown menu
+
+## 适用场景
+
+同一对象有多项次要命令，用户需要就近选择并执行。
+
+## 不适用场景
+
+以阅读或输入为主时用信息浮层，需要反复多选时用选择控件。
+
+## 交互规范
+
+- **排列** 左侧单色线性图标，中间单行文字，按用途用细线分组。省略右侧快捷键字母，仅子菜单项保留方向箭头。
+- **反馈** 图标、文字和留白构成整行命中区，统一显示手型和圆角高亮。悬停不会执行命令。
+- **操作** 选择普通命令后关闭菜单并反馈结果。重命名时焦点移入编辑框，其他操作完成后交还入口。
+- **键盘** 上下方向键切换，Home 和 End 到首尾，Enter 或空格执行，Esc 返回。
+
+## 可配置项
+
+命令名称、顺序、图标与分组。
+
+## 实现约束
+
+参考接口 `bindMenu(menu, beforeMove)`。用于菜单内的方向键导航。按钮与菜单的打开关闭见信息浮层，使用 menu 与 menuitem 语义，保留键盘焦点反馈。结合接入指南中的基础光标规则，优先使用宿主组件。相册和用量均为虚构内容。
+
+## 验收清单
+
+- [ ] 从图标移动到文字和空白，确认始终是手型且只有整行高亮。
+- [ ] 选择置顶和归档，确认状态变化且可以撤销。
+- [ ] 用键盘打开并选择重命名，确认焦点进入原名称输入框。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/overlays/menu/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/overlays/menu/menu.js)
+- [接入指南与基础光标规则](https://yutaoshao.github.io/design-patterns/docs/integration.md)
+- [相册演示](https://yutaoshao.github.io/design-patterns/assets/album/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/assets/album/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/overlays/menu/preview.png)
+- [相关模式 · 级联菜单](https://yutaoshao.github.io/design-patterns/patterns/overlays/submenu/README.md)
+
+---
+
+# 信息浮层
+
+> 我想点一下查看剩余额度，点外面就收起来。
+
+- ID：overlays/popover
+- 分类：浮层与菜单
+- 英文名：Popover
+- 关键词：用量 额度 气泡卡片 小窗口 非模态 弹出框
+
+## 适用场景
+
+需要就近查看多行状态、数值及少量简单操作时使用。
+
+## 不适用场景
+
+单句解释用悬停提示。需要阻断主页面或确认重要修改时使用对话框。
+
+## 交互规范
+
+- **定位** 点击入口，在旁边展开无全屏遮罩的浮层，优先放在下方，空间不足时翻转或收进视口。
+- **信息行** 标签靠左、数值靠右。悬停或聚焦时整行浅色圆角高亮。只读行保持箭头，不暗示可以点击。
+- **关闭** 重复点击入口、点击外部或按 Esc 收起。内部操作不误关，键盘退出时焦点回到入口。
+
+## 可配置项
+
+位置、间距、宽度和内部控件。
+
+## 实现约束
+
+参考接口 `bindPopover(trigger, panel, { place, beforeOpen, onClose })`。给触发按钮设置 aria-controls 和 aria-expanded。位置函数在面板可见后测量尺寸。面板内保留正常的 Tab 顺序。结合接入指南中的基础光标规则，优先使用宿主组件。相册和用量均为虚构内容。
+
+## 验收清单
+
+- [ ] 点击存储用量，确认没有遮罩。切换为 MB 后面板仍然打开。
+- [ ] 移动至额度一行，确认行高亮、光标为箭头且能看到重置时间。
+- [ ] 测试重复点击、外部点击和 Esc，确认能够退出并继续操作。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/overlays/popover/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/overlays/popover/popover.js)
+- [接入指南与基础光标规则](https://yutaoshao.github.io/design-patterns/docs/integration.md)
+- [相册演示](https://yutaoshao.github.io/design-patterns/assets/album/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/assets/album/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/overlays/popover/preview.png)
+- [相关模式 · 悬停提示](https://yutaoshao.github.io/design-patterns/patterns/overlays/tooltip/README.md)
+
+---
+
+# 级联菜单
+
+> 我希望鼠标移到右箭头就展开下一层，斜着移过去也别消失。
+
+- ID：overlays/submenu
+- 分类：浮层与菜单
+- 英文名：Cascading menu
+- 关键词：子菜单 二级菜单 移动到 多级菜单 右箭头 submenu cascading
+
+## 适用场景
+
+单个命令需要从一组相关目标中再选一项。
+
+## 不适用场景
+
+少量平级操作直接平铺。层级多、需要输入检索时使用可搜索的选择器。
+
+## 交互规范
+
+- **入口** 父项显示方向箭头。停留、点击或按右方向键打开子菜单，父项保持高亮，不同时显示辅助气泡。
+- **定位** 优先靠右，空间不足向左展开。跨过父子菜单间隙保留短暂缓冲，进入子菜单立即取消关闭。
+- **退出** 左方向键或 Esc 先关子层并聚焦父项，再按 Esc 关主菜单。选择目标后收起两层并反馈结果。
+
+## 可配置项
+
+展开延迟、离开缓冲和靠边方向。演示分别采用 150 和 300 毫秒。
+
+## 实现约束
+
+参考接口 `bindSubmenu(parent, child, place, hideTip)`。子菜单位于主菜单内部。父项声明 aria-haspopup 和 aria-expanded。关闭主菜单时调用返回的收起函数，清理延时任务。结合接入指南中的基础光标规则，优先使用宿主组件。相册和用量均为虚构内容。
+
+## 验收清单
+
+- [ ] 快速划过不误开。停在移动到，确认出现子菜单且没有提示遮挡。
+- [ ] 斜向移动并选择旅行记录，确认两层关闭，所在分组变更。
+- [ ] 用右方向键进入，再用左方向键返回，检查焦点和父项状态。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/overlays/submenu/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/overlays/submenu/submenu.js)
+- [接入指南与基础光标规则](https://yutaoshao.github.io/design-patterns/docs/integration.md)
+- [相册演示](https://yutaoshao.github.io/design-patterns/assets/album/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/assets/album/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/overlays/submenu/preview.png)
+- [相关模式 · 操作菜单](https://yutaoshao.github.io/design-patterns/patterns/overlays/menu/README.md)
+
+---
+
+# 悬停提示
+
+> 我想把鼠标移到一行上，看看按钮用途或额度什么时候重置。
+
+- ID：overlays/tooltip
+- 分类：浮层与菜单
+- 英文名：Tooltip
+- 关键词：辅助描述 黑色气泡 鼠标悬浮 补充信息 hover tooltip
+
+## 适用场景
+
+给已有名称的按钮补充动作后果，或给信息行补充次要细节。
+
+## 不适用场景
+
+关键限制、必读错误或需要点击的内容不能只放在提示里。
+
+## 交互规范
+
+- **触发** 悬停片刻或键盘聚焦后，在旁边显示深色短提示。只读行与命令都可以提供补充信息。
+- **退出** 移出触发区和提示区、失焦或关闭父层时隐藏。提示不会挡住鼠标操作，也不执行命令。
+- **互斥** 同一时间只显示一条提示，子菜单入口不叠加提示。
+
+## 可配置项
+
+出现延迟、位置、文案和最大宽度。示例停留约 350 毫秒。
+
+## 实现约束
+
+参考接口 `bindTooltip(panel, tip, place, blocked)`。触发项用 data-tip 提供纯文本。提示使用 tooltip 角色并通过 aria-describedby 关联，位置函数处理左右避让。提示不接收焦点。结合接入指南中的基础光标规则，优先使用宿主组件。相册和用量均为虚构内容。
+
+## 验收清单
+
+- [ ] 快速划过不闪烁，停在上传额度上出现重置时间。
+- [ ] 聚焦置顶后出现用途说明，移至移动到时提示消失。
+- [ ] 只读行是箭头，能执行的操作是手型，悬停本身不执行。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/overlays/tooltip/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/overlays/tooltip/tooltip.js)
+- [接入指南与基础光标规则](https://yutaoshao.github.io/design-patterns/docs/integration.md)
+- [相册演示](https://yutaoshao.github.io/design-patterns/assets/album/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/assets/album/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/overlays/tooltip/preview.png)
+- [相关模式 · 信息浮层](https://yutaoshao.github.io/design-patterns/patterns/overlays/popover/README.md)

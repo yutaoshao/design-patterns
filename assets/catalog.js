@@ -52,6 +52,30 @@ const patterns = [
     "title": "进度折叠",
     "category": "导航与进度",
     "keywords": "步骤 折叠 当前 进度 展开 收起 多步骤 任务状态 progress disclosure 我想一眼知道现在做到哪一步，有需要时再展开看完整流程。"
+  },
+  {
+    "path": "overlays/menu",
+    "title": "操作菜单",
+    "category": "浮层与菜单",
+    "keywords": "下拉菜单 更多操作 图标 分组 分隔线 dropdown menu action menu 我想把几项操作收进一个小菜单，图标旁只放一行字。"
+  },
+  {
+    "path": "overlays/popover",
+    "title": "信息浮层",
+    "category": "浮层与菜单",
+    "keywords": "用量 额度 气泡卡片 小窗口 非模态 弹出框 popover 我想点一下查看剩余额度，点外面就收起来。"
+  },
+  {
+    "path": "overlays/submenu",
+    "title": "级联菜单",
+    "category": "浮层与菜单",
+    "keywords": "子菜单 二级菜单 移动到 多级菜单 右箭头 submenu cascading cascading menu 我希望鼠标移到右箭头就展开下一层，斜着移过去也别消失。"
+  },
+  {
+    "path": "overlays/tooltip",
+    "title": "悬停提示",
+    "category": "浮层与菜单",
+    "keywords": "辅助描述 黑色气泡 鼠标悬浮 补充信息 hover tooltip 我想把鼠标移到一行上，看看按钮用途或额度什么时候重置。"
   }
 ]
 

@@ -1,0 +1,1 @@
+source.textContent = bindMenu.toString()

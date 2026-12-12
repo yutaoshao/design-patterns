@@ -36,6 +36,10 @@
 | 表单与输入 | [表单分组](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/) | 我关闭一个设置时，想让下面的选项一起停用，重新打开还能接着填写。 | [规范与源码](patterns/forms/field-group/README.md) |
 | 表单与输入 | [输入显隐与清空](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/) | 我想临时看一下输的短码，输错时可以一键清空后直接重输。 | [规范与源码](patterns/forms/input-visibility/README.md) |
 | 导航与进度 | [进度折叠](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/) | 我想一眼知道现在做到哪一步，有需要时再展开看完整流程。 | [规范与源码](patterns/navigation/progress-disclosure/README.md) |
+| 浮层与菜单 | [操作菜单](https://yutaoshao.github.io/design-patterns/patterns/overlays/menu/) | 我想把几项操作收进一个小菜单，图标旁只放一行字。 | [规范与源码](patterns/overlays/menu/README.md) |
+| 浮层与菜单 | [信息浮层](https://yutaoshao.github.io/design-patterns/patterns/overlays/popover/) | 我想点一下查看剩余额度，点外面就收起来。 | [规范与源码](patterns/overlays/popover/README.md) |
+| 浮层与菜单 | [级联菜单](https://yutaoshao.github.io/design-patterns/patterns/overlays/submenu/) | 我希望鼠标移到右箭头就展开下一层，斜着移过去也别消失。 | [规范与源码](patterns/overlays/submenu/README.md) |
+| 浮层与菜单 | [悬停提示](https://yutaoshao.github.io/design-patterns/patterns/overlays/tooltip/) | 我想把鼠标移到一行上，看看按钮用途或额度什么时候重置。 | [规范与源码](patterns/overlays/tooltip/README.md) |
 <!-- patterns:end -->
 
 ## 维护与收录

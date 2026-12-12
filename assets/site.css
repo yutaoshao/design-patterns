@@ -17,6 +17,10 @@ body, h1, h2, p { margin:0 }
 ::selection { background:#d0cdff; color:#211970 }
 :focus-visible, .timing label:has(:focus-visible) { outline:3px solid var(--accent); outline-offset:3px }
 .wrap { width:min(1200px, 88%); margin:auto }
+/* Keep specialized gestures such as canvas panning in the pattern stylesheet. */
+:where([role="status"], [role="tooltip"], .info) { cursor:default }
+:where(input:not([type]), input:is([type="text"], [type="password"], [type="search"], [type="email"], [type="tel"], [type="url"]), textarea, [contenteditable="true"]):read-write { cursor:text }
+:where(input:is([type="checkbox"], [type="radio"]):enabled, select:enabled, label:has(input:is([type="checkbox"], [type="radio"]):enabled)) { cursor:pointer }
 button, a { color:inherit; font:inherit; cursor:pointer; text-underline-offset:4px }
 button, .brand, .controls strong, .switch {
   display:inline-flex; justify-content:center; align-items:center; gap:8px;
