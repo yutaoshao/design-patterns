@@ -20,8 +20,11 @@
     <script defer src="../../../assets/catalog.js"></script>
     <script defer src="demo.js"></script>
     <link rel="alternate" type="text/markdown" href="README.md">
-  </head>
-  <body>
+    <link rel="stylesheet" href="../../../assets/layout.css">
+  <script defer src="../../../assets/reference.js"></script>
+  <script defer src="../../../assets/layout.js"></script>
+</head>
+  <body data-page="pattern">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="grid" viewBox="0 0 24 24">
         <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -62,27 +65,6 @@
       <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7" /></symbol>
     </svg>
 
-    <header class="wrap">
-      <a class="brand" href="../../../index.html"
-        ><img
-          src="../../../assets/mark.svg"
-          width="36"
-          height="36"
-          alt=""
-        />交互图鉴</a
-      >
-      <nav aria-label="主导航">
-        <button data-open="catalog">
-          <svg aria-hidden="true"><use href="#grid" /></svg>作品目录
-        </button>
-        <button data-open="about">关于图鉴</button>
-        <span class="divider"></span>
-        <button id="theme" aria-label="切换到深色模式" title="切换到深色模式">
-          <svg aria-hidden="true"><use href="#moon" /></svg>
-        </button>
-      </nav>
-    </header>
-
     <main class="wrap" id="album-menu">
       <div class="intro">
         <div>
@@ -106,6 +88,7 @@
         <div class="tabs">
           <button aria-pressed="true" aria-controls="spec">交互规范</button>
           <button aria-pressed="false" aria-controls="source">参考代码</button>
+        <button aria-pressed="false" aria-controls="agent-help">AI 接入</button>
         </div>
         <div id="spec">
           <h2>操作菜单</h2>
@@ -114,49 +97,30 @@
             <dt>反馈</dt><dd>图标、文字和留白构成整行命中区，统一显示手型和圆角高亮。悬停不会执行命令。</dd>
             <dt>操作</dt><dd>选择普通命令后关闭菜单并反馈结果。重命名时焦点移入编辑框，其他操作完成后交还入口。</dd>
             <dt>键盘</dt><dd>上下方向键切换，Home 和 End 到首尾，Enter 或空格执行，Esc 返回。</dd>
+            <dt>适用场景</dt><dd>同一对象有多项次要命令，用户需要就近选择并执行。</dd>
+            <dt>不适用场景</dt><dd>以阅读或输入为主时用信息浮层，需要反复多选时用选择控件。</dd>
+            <dt>验收清单</dt><dd><ul><li>从图标移动到文字和空白，确认始终是手型且只有整行高亮。</li><li>选择置顶和归档，确认状态变化且可以撤销。</li><li>用键盘打开并选择重命名，确认焦点进入原名称输入框。</li></ul></dd>
           </dl>
         </div>
         <div id="source" hidden>
-          <div class="source-head">
-            <h2>原生 JavaScript</h2>
-            <button id="copy-code">
-              <svg aria-hidden="true"><use href="#copy" /></svg>复制代码
-            </button>
+        <div class="prompthead">
+          <div class="lang" role="group" aria-label="代码语言">
+            <button>HTML</button><button>CSS</button><button>JavaScript</button>
           </div>
-          <p>用于菜单内的方向键导航。按钮与菜单的打开关闭见信息浮层，使用 menu 与 menuitem 语义，保留键盘焦点反馈。</p>
-          <pre tabindex="0"><code></code></pre>
+          <button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button>
         </div>
-      </section>
-    </main>
+        <p>以下为演示片段，使用图鉴的共享样式与脚本。<a id="repo-link" target="_blank" rel="noopener">完整源码 ↗</a></p>
+        <pre tabindex="0"><code></code></pre>
+      </div>
+      <div id="agent-help" hidden></div>
+    </section>
+    <div id="neighbors"></div>
+  </main>
     <footer class="wrap">
       <span>交互图鉴</span><a href="../../../LICENSE">MIT License</a>
     </footer>
 
     <dialog id="viewer" aria-label="展开的相册演示"></dialog>
-    <dialog id="catalog" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">作品目录</h2>
-      <button class="close" aria-label="关闭目录">
-        <svg aria-hidden="true"><use href="#close" /></svg>
-      </button>
-      <input
-        type="search"
-        aria-label="搜索作品"
-        placeholder="搜索名称、分类或关键词"
-        autofocus
-      />
-      <p hidden>没有匹配的作品，试试其他关键词。</p>
-    </dialog>
-    <dialog id="about" aria-labelledby="about-title">
-      <h2 id="about-title">关于交互图鉴</h2>
-      <button class="close" aria-label="关闭介绍">
-        <svg aria-hidden="true"><use href="#close" /></svg>
-      </button>
-      <p>
-        这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。
-      </p>
-      <p>相册为虚构示例，可离线体验。</p>
-      <a href="../../../LICENSE">MIT License</a>
-    </dialog>
     <noscript>请开启 JavaScript 后体验相册演示。</noscript>
   </body>
 </html>

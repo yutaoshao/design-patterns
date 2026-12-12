@@ -19,8 +19,11 @@
     <script defer src="../../../assets/catalog.js"></script>
     <script defer src="demo.js"></script>
     <link rel="alternate" type="text/markdown" href="README.md">
-  </head>
-  <body>
+    <link rel="stylesheet" href="../../../assets/layout.css">
+  <script defer src="../../../assets/reference.js"></script>
+  <script defer src="../../../assets/layout.js"></script>
+</head>
+  <body data-page="pattern">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="grid" viewBox="0 0 24 24">
         <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -61,27 +64,6 @@
       <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7" /></symbol>
     </svg>
 
-    <header class="wrap">
-      <a class="brand" href="../../../index.html"
-        ><img
-          src="../../../assets/mark.svg"
-          width="36"
-          height="36"
-          alt=""
-        />交互图鉴</a
-      >
-      <nav aria-label="主导航">
-        <button data-open="catalog">
-          <svg aria-hidden="true"><use href="#grid" /></svg>作品目录
-        </button>
-        <button data-open="about">关于图鉴</button>
-        <span class="divider"></span>
-        <button id="theme" aria-label="切换到深色模式" title="切换到深色模式">
-          <svg aria-hidden="true"><use href="#moon" /></svg>
-        </button>
-      </nav>
-    </header>
-
     <main class="wrap" id="zoom">
       <div class="intro">
         <div>
@@ -105,6 +87,7 @@
         <div class="tabs">
           <button aria-pressed="true" aria-controls="spec">交互规范</button>
           <button aria-pressed="false" aria-controls="source">参考代码</button>
+        <button aria-pressed="false" aria-controls="agent-help">AI 接入</button>
         </div>
         <div id="spec">
           <h2>弹窗缩放过渡</h2>
@@ -113,51 +96,30 @@
             <dt>关闭</dt><dd>反向收回至触发点，结束后把焦点交还入口，重复关闭仅执行一次。</dd>
             <dt>焦点</dt><dd>弹窗打开后焦点进入窗口，支持 Esc 和可聚焦的关闭按钮。</dd>
             <dt>动效偏好</dt><dd>系统启用减少动态效果时立即切换，慢放仅用于演示观察。</dd>
+            <dt>适用场景</dt><dd>由明确入口打开的模态预览，空间过渡可以提示内容来自何处以及关闭后会回到哪里。</dd>
+            <dt>不适用场景</dt><dd>频繁触发且需要立即操作的提示，适合直接呈现。用户选择减少动态效果时，应立即显示或关闭弹窗。</dd>
+            <dt>验收清单</dt><dd><ul><li>开启「慢放动效」并点击「查看路线图」，确认窗口从点击位置展开且遮罩淡入。</li><li>用键盘触发同一入口，确认窗口从按钮中心展开且焦点进入弹窗。</li><li>按 Esc 并在过渡中再次触发关闭，确认弹窗只关闭一次并把焦点还给入口。</li><li>开启系统减少动态效果后再试，确认打开与关闭均无需等待过渡。</li></ul></dd>
           </dl>
         </div>
         <div id="source" hidden>
-          <div class="source-head">
-            <h2>原生 JavaScript</h2>
-            <button id="copy-code">
-              <svg aria-hidden="true"><use href="#copy" /></svg>复制代码
-            </button>
+        <div class="prompthead">
+          <div class="lang" role="group" aria-label="代码语言">
+            <button>HTML</button><button>CSS</button><button>JavaScript</button>
           </div>
-          <p>
-            传入弹窗、入口按钮、关闭按钮、慢放状态函数和打开后的布局函数。返回统一的关闭函数。
-          </p>
-          <pre tabindex="0"><code></code></pre>
+          <button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button>
         </div>
-      </section>
-    </main>
+        <p>以下为演示片段，使用图鉴的共享样式与脚本。<a id="repo-link" target="_blank" rel="noopener">完整源码 ↗</a></p>
+        <pre tabindex="0"><code></code></pre>
+      </div>
+      <div id="agent-help" hidden></div>
+    </section>
+    <div id="neighbors"></div>
+  </main>
     <footer class="wrap">
       <span>交互图鉴</span><a href="../../../LICENSE">MIT License</a>
     </footer>
 
     <dialog id="viewer" aria-label="展开的海岛路线演示"></dialog>
-    <dialog id="catalog" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">作品目录</h2>
-      <button class="close" aria-label="关闭目录">
-        <svg aria-hidden="true"><use href="#close" /></svg>
-      </button>
-      <input
-        type="search"
-        aria-label="搜索作品"
-        placeholder="搜索名称、分类或关键词"
-        autofocus
-      />
-      <p hidden>没有匹配的作品，试试其他关键词。</p>
-    </dialog>
-    <dialog id="about" aria-labelledby="about-title">
-      <h2 id="about-title">关于交互图鉴</h2>
-      <button class="close" aria-label="关闭介绍">
-        <svg aria-hidden="true"><use href="#close" /></svg>
-      </button>
-      <p>
-        这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。
-      </p>
-      <p>海岛路线为虚构示例，可离线体验。</p>
-      <a href="../../../LICENSE">MIT License</a>
-    </dialog>
     <noscript>请开启 JavaScript 后体验海岛路线演示。</noscript>
   </body>
 </html>

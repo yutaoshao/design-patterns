@@ -14,8 +14,11 @@
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
   <link rel="alternate" type="text/markdown" href="README.md">
+  <link rel="stylesheet" href="../../../assets/layout.css">
+  <script defer src="../../../assets/reference.js"></script>
+  <script defer src="../../../assets/layout.js"></script>
 </head>
-<body>
+<body data-page="pattern">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
@@ -28,16 +31,6 @@
     <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></symbol>
     <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
   </svg>
-
-  <header class="wrap">
-    <a class="brand" href="../../../index.html"><img src="../../../assets/mark.svg" width="36" height="36" alt="">交互图鉴</a>
-    <nav aria-label="主导航">
-      <button data-open="catalog"><svg aria-hidden="true"><use href="#grid"/></svg>作品目录</button>
-      <button data-open="about">关于图鉴</button>
-      <span class="divider"></span>
-      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
-    </nav>
-  </header>
 
   <main class="wrap">
     <div class="intro">
@@ -80,6 +73,7 @@
       <div class="tabs">
         <button aria-pressed="true" aria-controls="spec">交互规范</button>
         <button aria-pressed="false" aria-controls="source">参考代码</button>
+        <button aria-pressed="false" aria-controls="agent-help">AI 接入</button>
       </div>
       <div id="spec">
         <h2>进度折叠</h2>
@@ -89,32 +83,28 @@
           <dt>单步骤</dt><dd>只有一步时直接平铺当前状态，省去折叠入口。</dd>
           <dt>完成</dt><dd>结束后显示完成状态，保留已完成的列表供查阅。</dd>
           <dt>键盘</dt><dd>折叠按钮可用 Tab 聚焦，并用 Enter 或空格切换，向辅助技术传达展开和当前步骤状态。</dd>
+          <dt>适用场景</dt><dd>顺序任务有多个阶段，需要快速确认当前阶段，同时可查阅完整进度。</dd>
+          <dt>不适用场景</dt><dd>只有一步时直接展示摘要。下一步操作依赖完整列表时，应默认显示关键信息，不依赖用户展开才能继续。</dd>
+          <dt>验收清单</dt><dd><ul><li>选择「三个步骤」，保持收起并完成一步，确认摘要推进到第二步。</li><li>用键盘展开后确认三种步骤状态对应当前进度，再收起确认摘要仍可见。</li><li>完成全部步骤后确认显示完成状态，再展开时可以查看已完成的列表。</li><li>切到「单个步骤」，确认无折叠入口，完成后仍显示完成状态。</li></ul></dd>
         </dl>
       </div>
       <div id="source" hidden>
-        <div class="source-head"><h2>原生 JavaScript</h2><button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button></div>
-        <p>传入摘要、按钮、步骤列表和状态区。调用 reset(titles) 设置步骤，调用 advance() 推进并取得完成状态。</p>
+        <div class="prompthead">
+          <div class="lang" role="group" aria-label="代码语言">
+            <button>HTML</button><button>CSS</button><button>JavaScript</button>
+          </div>
+          <button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button>
+        </div>
+        <p>以下为演示片段，使用图鉴的共享样式与脚本。<a id="repo-link" target="_blank" rel="noopener">完整源码 ↗</a></p>
         <pre tabindex="0"><code></code></pre>
-        <p><a href="progress.js">逻辑源码</a> · <a href="demo.js">演示源码</a> · <a href="demo.css">示例样式</a></p>
       </div>
+      <div id="agent-help" hidden></div>
     </section>
+    <div id="neighbors"></div>
   </main>
   <footer class="wrap"><span>交互图鉴</span><a href="../../../LICENSE">MIT License</a></footer>
 
   <dialog id="viewer" aria-label="展开的进度折叠演示"></dialog>
-  <dialog id="catalog" aria-labelledby="catalog-title">
-    <h2 id="catalog-title">作品目录</h2>
-    <button class="close" aria-label="关闭目录"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <input type="search" aria-label="搜索作品" placeholder="搜索名称、分类或关键词" autofocus>
-    <p hidden>没有匹配的作品，试试其他关键词。</p>
-  </dialog>
-  <dialog id="about" aria-labelledby="about-title">
-    <h2 id="about-title">关于交互图鉴</h2>
-    <button class="close" aria-label="关闭介绍"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <p>这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。</p>
-    <p>示例使用虚构内容，可离线操作。</p>
-    <a href="../../../LICENSE">MIT License</a>
-  </dialog>
   <noscript>请开启 JavaScript 后体验交互演示。</noscript>
 </body>
 </html>

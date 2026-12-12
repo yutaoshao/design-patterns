@@ -303,8 +303,11 @@
     <script defer src="../../../assets/catalog.js"></script>
     <script defer src="demo.js"></script>
     <link rel="alternate" type="text/markdown" href="README.md">
-  </head>
-  <body>
+    <link rel="stylesheet" href="../../../assets/layout.css">
+  <script defer src="../../../assets/reference.js"></script>
+  <script defer src="../../../assets/layout.js"></script>
+</head>
+  <body data-page="pattern">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="grid" viewBox="0 0 24 24">
         <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -362,27 +365,6 @@
         <path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.3-6 3.3 1-7-5-5 7-1z" />
       </symbol>
     </svg>
-
-    <header class="wrap">
-      <a class="brand" href="../../../index.html"
-        ><img
-          src="../../../assets/mark.svg"
-          width="36"
-          height="36"
-          alt=""
-        />交互图鉴</a
-      >
-      <nav aria-label="主导航">
-        <button data-open="catalog">
-          <svg aria-hidden="true"><use href="#grid" /></svg>作品目录
-        </button>
-        <button data-open="about">关于图鉴</button>
-        <span class="divider"></span>
-        <button id="theme" aria-label="切换到深色模式" title="切换到深色模式">
-          <svg aria-hidden="true"><use href="#moon" /></svg>
-        </button>
-      </nav>
-    </header>
 
     <main class="wrap">
       <div class="intro">
@@ -495,6 +477,7 @@
         <div class="tabs">
           <button aria-pressed="true" aria-controls="spec">交互规范</button>
           <button aria-pressed="false" aria-controls="source">参考代码</button>
+        <button aria-pressed="false" aria-controls="agent-help">AI 接入</button>
         </div>
         <div id="spec">
           <h2>悬停反馈</h2>
@@ -505,54 +488,30 @@
             <dt>正文链接</dt><dd>蓝色链接悬停或键盘聚焦时出现虚线下划线，停留片刻显示示例路径或目标网址。点击才打开目标。</dd>
             <dt>文字展开</dt><dd>编辑用时与箭头一起加深，背景保持透明。点击切换详情，箭头方向跟随展开状态。</dd>
             <dt>轻量操作</dt><dd>标为已读只加深文字。移开恢复常态，点击才更新已读状态。</dd>
+            <dt>适用场景</dt><dd>同一界面里有独立按钮、带快捷操作的列表、正文链接和折叠入口。按目标选择下列规则即可。例如只需要链接预览时，采用链接规则和悬停提示即可。</dd>
+            <dt>不适用场景</dt><dd>触屏没有稳定的悬停状态，重要操作应常显或提供可点击的入口。错误信息、关键限制和选中状态需要持续可见。</dd>
+            <dt>验收清单</dt><dd><ul><li>从文件夹移到铅笔再移到更多，行背景稳定，只有当前图标加深，文件夹未切换。</li><li>用 Tab 到达行内操作，Enter 可重命名，Esc 取消。打开更多后移向菜单，原行保持高亮。</li><li>悬停两个蓝色链接，分别看到虚线路径提示和网址提示。移开或按 Esc 后提示消失。</li><li>悬停收藏、编辑用时和标为已读，确认只有收藏出现阴影。点击后分别验证收藏状态、详情显隐和已读文案。</li><li>切换深浅主题、慢放与重置，检查高亮和焦点清晰。减少动态效果时状态立即切换。</li></ul></dd>
           </dl>
         </div>
         <div id="source" hidden>
-          <div class="source-head">
-            <h2>悬停样式 · CSS</h2>
-            <button id="copy-code">
-              <svg aria-hidden="true"><use href="#copy" /></svg>复制代码
-            </button>
+        <div class="prompthead">
+          <div class="lang" role="group" aria-label="代码语言">
+            <button>HTML</button><button>CSS</button><button>JavaScript</button>
           </div>
-          <p>
-            示例使用站点的主题变量。行内图标同时响应鼠标悬停和键盘聚焦。<a
-              href="demo.js"
-              >查看交互脚本</a
-            >
-          </p>
-          <pre tabindex="0"><code></code></pre>
+          <button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button>
         </div>
-      </section>
-    </main>
+        <p>以下为演示片段，使用图鉴的共享样式与脚本。<a id="repo-link" target="_blank" rel="noopener">完整源码 ↗</a></p>
+        <pre tabindex="0"><code></code></pre>
+      </div>
+      <div id="agent-help" hidden></div>
+    </section>
+    <div id="neighbors"></div>
+  </main>
     <footer class="wrap">
       <span>交互图鉴</span><a href="../../../LICENSE">MIT License</a>
     </footer>
 
     <dialog id="viewer" aria-label="展开的笔记演示"></dialog>
-    <dialog id="catalog" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">作品目录</h2>
-      <button class="close" aria-label="关闭目录">
-        <svg aria-hidden="true"><use href="#close" /></svg>
-      </button>
-      <input
-        type="search"
-        aria-label="搜索作品"
-        placeholder="搜索名称、分类或关键词"
-        autofocus
-      />
-      <p hidden>没有匹配的作品，试试其他关键词。</p>
-    </dialog>
-    <dialog id="about" aria-labelledby="about-title">
-      <h2 id="about-title">关于交互图鉴</h2>
-      <button class="close" aria-label="关闭介绍">
-        <svg aria-hidden="true"><use href="#close" /></svg>
-      </button>
-      <p>
-        这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。
-      </p>
-      <p>笔记为虚构示例，可离线体验。</p>
-      <a href="../../../LICENSE">MIT License</a>
-    </dialog>
     <noscript>请开启 JavaScript 后体验笔记演示。</noscript>
   </body>
 </html>

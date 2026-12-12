@@ -1,7 +1,5 @@
-;(() => {
+function bindHoverDemo() {
   const $ = (id) => document.getElementById(id)
-  source.textContent = $('hover-css').textContent.trim()
-  $('copy-code').onclick = () => copy(source.textContent, source, '已复制 CSS')
   if (location.protocol === 'file:')
     $('web').href = 'https://yutaoshao.github.io/design-patterns/'
   const original = [
@@ -271,4 +269,6 @@
       hideTip()
     })
   reset()
-})()
+}
+source.textContent = bindHoverDemo.toString()
+bindHoverDemo()

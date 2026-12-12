@@ -181,10 +181,6 @@ body:has(#route[open]) {
 #slow {
   border: 1px solid var(--line);
 }
-#catalog {
-  max-height: 75vh;
-  overflow: auto;
-}
 
 .route-coast { stroke: var(--ink); }
 .route-forest { stroke: var(--muted); stroke-dasharray: 12 9; }

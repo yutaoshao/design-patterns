@@ -1,13 +1,43 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>交互图鉴</title>
-  <meta http-equiv="refresh" content="0; url=patterns/feedback/refresh/index.html">
-  <link rel="icon" href="assets/mark.svg">
-</head>
-<body>
-  <a href="patterns/feedback/refresh/index.html">打开交互图鉴 · 刷新反馈</a>
-</body>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>交互图鉴 · 全部模式</title>
+  <link rel="icon" href="assets/mark.svg" /><link
+    rel="stylesheet"
+    href="assets/site.css"
+  /><link rel="stylesheet" href="assets/layout.css" /><link
+    rel="stylesheet"
+    href="assets/minis.css"
+  />
+  <script defer src="assets/minis.js"></script>
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/layout.js"></script>
+  <body data-page="home">
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>交互图鉴</h1>
+          <p>探索可复用的交互模式，亲手试一试，再交给 AI 实现。</p>
+        </div>
+      </div>
+      <div class="omni">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" /></svg
+        ><input
+          type="search"
+          aria-label="搜索设计模式"
+          placeholder="搜索设计模式，例如刷新、弹窗、鼠标悬停…"
+          autocomplete="off"
+        /><kbd>⌘ K</kbd>
+      </div>
+      <div class="filters" aria-label="筛选分类"></div>
+      <div id="tiles"></div>
+      <div id="nothing" hidden>
+        没有找到匹配的模式。<button>清空筛选</button>
+      </div>
+    </main>
+  </body>
 </html>

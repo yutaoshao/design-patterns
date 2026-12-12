@@ -13,8 +13,11 @@
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
   <link rel="alternate" type="text/markdown" href="README.md">
+  <link rel="stylesheet" href="../../../assets/layout.css">
+  <script defer src="../../../assets/reference.js"></script>
+  <script defer src="../../../assets/layout.js"></script>
 </head>
-<body>
+<body data-page="pattern">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
@@ -27,16 +30,6 @@
     <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></symbol>
     <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
   </svg>
-
-  <header class="wrap">
-    <a class="brand" href="../../../index.html"><img src="../../../assets/mark.svg" width="36" height="36" alt="">交互图鉴</a>
-    <nav aria-label="主导航">
-      <button data-open="catalog"><svg aria-hidden="true"><use href="#grid"/></svg>作品目录</button>
-      <button data-open="about">关于图鉴</button>
-      <span class="divider"></span>
-      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
-    </nav>
-  </header>
 
   <main class="wrap" id="refresh">
     <div class="intro">
@@ -80,6 +73,7 @@
       <div class="tabs">
         <button aria-pressed="true" aria-controls="spec">交互规范</button>
         <button aria-pressed="false" aria-controls="source">参考代码</button>
+        <button aria-pressed="false" aria-controls="agent-help">AI 接入</button>
       </div>
       <div id="spec">
         <h2>手动刷新</h2>
@@ -88,37 +82,28 @@
           <dt>成功</dt><dd>新内容就绪后更新页面并恢复按钮，即使内容相同也在顶部居中显示短暂的成功提示。</dd>
           <dt>失败</dt><dd>保留旧内容并恢复按钮，说明原因和重试方法，需处理的问题在页面上持续可见。</dd>
           <dt>无障碍</dt><dd>保留键盘焦点，播报进度和结果，启用减少动态效果时以文字替代旋转。</dd>
+          <dt>适用场景</dt><dd>用户主动重新获取列表、详情或看板的数据，尤其是刷新后内容可能和原来一样。</dd>
+          <dt>不适用场景</dt><dd>首次加载没有旧内容可保留。后台自动更新一般无需成功提示。耗时较长且可离开页面的任务应单独展示进度。</dd>
+          <dt>验收清单</dt><dd><ul><li>将演示的「响应时间」设为 3 秒并连点「刷新」，确认旧配色与按钮宽度保持，结束后只切换一组配色。</li><li>成功后确认按钮恢复、出现轻提示，提示随后自动消失。</li><li>打开「模拟失败」并刷新，确认旧配色保留、提示说明重试方法。关掉模拟失败后再次刷新，应成功换色。</li><li>以键盘触发刷新，确认焦点保留。系统开启减少动态效果时，确认加载提示依然可见且图标不旋转。</li></ul></dd>
         </dl>
       </div>
       <div id="source" hidden>
-        <div class="source-head"><h2>原生 JavaScript</h2><button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button></div>
-        <p>传入按钮、异步取数函数、渲染函数和提示函数。按钮内的 SVG 通过下方 CSS 旋转。提示函数接收状态和文案，将结果写入带有 role="status" 的区域。</p>
+        <div class="prompthead">
+          <div class="lang" role="group" aria-label="代码语言">
+            <button>HTML</button><button>CSS</button><button>JavaScript</button>
+          </div>
+          <button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button>
+        </div>
+        <p>以下为演示片段，使用图鉴的共享样式与脚本。<a id="repo-link" target="_blank" rel="noopener">完整源码 ↗</a></p>
         <pre tabindex="0"><code></code></pre>
-        <h3>按钮动效</h3>
-        <pre tabindex="0"><code>button[aria-busy="true"] svg { animation: spin 1s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  button[aria-busy="true"] svg { animation: none; }
-}</code></pre>
       </div>
+      <div id="agent-help" hidden></div>
     </section>
+    <div id="neighbors"></div>
   </main>
   <footer class="wrap"><span>交互图鉴</span><a href="../../../LICENSE">MIT License</a></footer>
 
   <dialog id="viewer" aria-label="展开的刷新演示"></dialog>
-  <dialog id="catalog" aria-labelledby="catalog-title">
-    <h2 id="catalog-title">作品目录</h2>
-    <button class="close" aria-label="关闭目录"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <input type="search" aria-label="搜索作品" placeholder="搜索名称、分类或关键词" autofocus>
-    <p hidden>没有匹配的作品，试试「刷新」。</p>
-  </dialog>
-  <dialog id="about" aria-labelledby="about-title">
-    <h2 id="about-title">关于交互图鉴</h2>
-    <button class="close" aria-label="关闭介绍"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <p>这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。</p>
-    <p>配色卡在本地切换。响应时间和失败结果均为模拟，不会发送网络请求。</p>
-    <a href="../../../LICENSE">MIT License</a>
-  </dialog>
   <noscript>请开启 JavaScript 后体验刷新演示。</noscript>
 </body>
 </html>

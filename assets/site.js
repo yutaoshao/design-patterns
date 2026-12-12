@@ -20,12 +20,6 @@ function setIcon(button, label, icon) {
   button.querySelector('use').setAttribute('href', '#' + icon)
 }
 
-const theme = document.querySelector('#theme')
-theme.onclick = () => {
-  const dark = document.documentElement.classList.toggle('dark')
-  setIcon(theme, dark ? '切换到浅色模式' : '切换到深色模式', dark ? 'sun' : 'moon')
-}
-
 const expand = document.querySelector('#expand-demo')
 const viewer = document.querySelector('#viewer')
 const notes = document.querySelector('.notes')
@@ -45,12 +39,6 @@ viewer.onclose = () => {
   expand.focus({ preventScroll: true })
 }
 
-for (const button of document.querySelectorAll('[data-open]')) {
-  button.onclick = () => document.getElementById(button.dataset.open).showModal()
-}
-for (const button of document.querySelectorAll('dialog .close')) {
-  button.onclick = () => button.closest('dialog').close()
-}
 const tabs = document.querySelectorAll('.tabs button')
 for (const tab of tabs) {
   tab.onclick = () => {
@@ -62,19 +50,3 @@ for (const tab of tabs) {
 }
 
 const source = document.querySelector('#source code')
-async function copy(text, el, success) {
-  try {
-    await navigator.clipboard.writeText(text)
-    toast('success', success)
-  } catch {
-    const selection = window.getSelection()
-    selection.selectAllChildren(el)
-    toast('error', '浏览器未允许复制，已选中内容，请手动复制')
-  }
-}
-document.querySelector('#copy-code').onclick = () => copy(source.textContent, source, '已复制 JavaScript')
-document.querySelector('#copy-spec').onclick = () => {
-  document.querySelector('[aria-controls=spec]').click()
-  const spec = document.querySelector('#spec')
-  copy(spec.innerText, spec, '已复制交互规范')
-}

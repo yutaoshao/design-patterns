@@ -1,5 +1,6 @@
 """Exercise the real Git hook in a disposable clone of the documentation tree."""
 from pathlib import Path
+import json
 import os
 import shutil
 import subprocess
@@ -26,7 +27,7 @@ def exercise(root):
 
     for name in ['assets', 'patterns', 'docs', 'scripts', '.githooks']:
         shutil.copytree(ROOT / name, root / name)
-    for name in ['README.md', 'index.html', 'LICENSE', 'llms.txt', 'llms-full.txt']:
+    for name in ['README.md', 'index.html', 'foundations.html', 'ai.html', 'LICENSE', 'llms.txt', 'llms-full.txt']:
         shutil.copyfile(ROOT / name, root / name)
     git('init', '-q')
     git('config', 'user.name', 'Pattern test')
@@ -34,6 +35,18 @@ def exercise(root):
     git('config', 'commit.gpgSign', 'false')
     git('config', 'core.hooksPath', '.githooks')
     check()
+    for generated in ('assets/catalog.js', 'assets/reference.js'):
+        (root / generated).unlink()
+    run(sys.executable, 'scripts/generate.py')
+    check()
+    for name in ('index.html', 'ai.html', 'foundations.html'):
+        shell = (root / name).read_text()
+        assert shell.index('assets/catalog.js') < shell.index('assets/layout.js')
+    for file in (root / 'patterns').glob('*/*/index.html'):
+        page = file.read_text()
+        assert 'data-page="pattern"' in page and 'id="agent-help"' in page
+        assert page.index('assets/reference.js') < page.index('assets/layout.js')
+        assert '<dt>适用场景</dt>' in page and '<dt>验收清单</dt>' in page
     git('add', '.')
     git('commit', '-qm', 'baseline')
     design = root / 'docs/DESIGN.md'
@@ -57,6 +70,10 @@ def exercise(root):
     for file in ['llms.txt', 'llms-full.txt', 'README.md', 'assets/catalog.js']:
         content = git('show', 'HEAD:' + file)
         assert '新增模式测试' in content and '未暂存测试' not in content
+    catalog = json.loads(git('show', 'HEAD:assets/catalog.js').split(' = ', 1)[1])
+    assert any(i['path'] == 'feedback/test-refresh' and i['en'] == 'Refresh Feedback' for i in catalog)
+    styles = json.loads(git('show', 'HEAD:assets/reference.js').split(' = ', 1)[1])
+    assert styles['patterns/feedback/test-refresh/demo.css'] == (item / 'demo.css').read_text()
     assert '未暂存测试' in doc.read_text()
 
     doc.write_text(text.replace('(refresh.js)', '(missing.js)'))

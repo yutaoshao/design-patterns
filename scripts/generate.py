@@ -25,7 +25,7 @@ def replace_block(text, regex, value, name):
     return text[:start] + value + text[end:]
 
 
-def read_pattern(root, folder):
+def read_pattern(root, folder, styles):
     key = folder.relative_to(root / 'patterns').as_posix()
     require(re.fullmatch('[a-z0-9-]+/[a-z0-9-]+', key), f'目录名无效 {key}')
     doc = (folder / 'README.md').read_text().strip()
@@ -51,6 +51,13 @@ def read_pattern(root, folder):
         label, content = map(html.escape, pair.groups())
         rules.append(f'<dt>{label}</dt><dd>{content}</dd>')
 
+    for label in ('适用场景', '不适用场景'):
+        value = html.escape(sections[label].strip().replace('`', ''))
+        rules.append(f'<dt>{label}</dt><dd>{value}</dd>')
+    checks = ''.join(f'<li>{html.escape(line[6:])}</li>'
+                     for line in sections['验收清单'].splitlines() if line.startswith('- [ ] '))
+    rules.append(f'<dt>验收清单</dt><dd><ul>{checks}</ul></dd>')
+
     resources = LINK.findall(sections['相关资源'])
     for needed in ('index.html', 'preview.png'):
         require(needed in resources, f'{key} 缺少链接 {needed}')
@@ -67,7 +74,13 @@ def read_pattern(root, folder):
     page = path.read_text()
     for href in re.findall(r'(?:src|href)="([^"#]+)"', page):
         target = (folder / href).resolve()
+        if target in (root / 'assets/catalog.js', root / 'assets/reference.js'):
+            continue  # Both are regenerated below, including on a clean build.
         require(target.is_relative_to(root) and target.is_file(), f'{key} 页面资源不存在 {href}')
+        if target.suffix == '.css':
+            name = target.relative_to(root).as_posix()
+            if name not in ('assets/site.css', 'assets/layout.css'):
+                styles[name] = target.read_text()
     indent_match = re.search(r'^([ ]*)<dl>', page, re.M)
     require(indent_match, f'{key} 缺少规范列表')
     indent = indent_match[1] + '  '
@@ -79,12 +92,12 @@ def read_pattern(root, folder):
         page = re.sub(r'^( *)</head>', r'\1  ' + alt + r'\n\1</head>', page, flags=re.M)
     if english.lower() not in keywords.lower():
         keywords += ' ' + english
-    entry = dict(path=key, title=title, category=category, keywords=f'{keywords} {intent}'.lower())
+    entry = dict(path=key, title=title, category=category, en=english, keywords=f'{keywords} {intent}'.lower())
     return entry, intent, keywords, full, page
 
 
 def generate(root):
-    entries, groups, outputs = [], {}, {}
+    entries, groups, outputs, styles = [], {}, {}, {}
     rows = ["", "| 分类 | 演示 | 我想要的效果 | 本地文档 |", "| --- | --- | --- | --- |"]
     guide = (root / 'docs/integration.md').read_text().strip()
     design = (root / 'docs/DESIGN.md').read_text().strip()
@@ -94,7 +107,7 @@ def generate(root):
     require(folders, '未找到设计模式')
     for folder in folders:
         require(folder.resolve().is_relative_to(root), '模式目录必须在仓库内')
-        entry, intent, keywords, content, page = read_pattern(root, folder)
+        entry, intent, keywords, content, page = read_pattern(root, folder, styles)
         key, title, category = entry['path'], entry['title'], entry['category']
         require(all(item['title'] != title for item in entries), f'模式重名 {title}')
         entries.append(entry)
@@ -118,8 +131,15 @@ def generate(root):
     outputs['llms-full.txt'] = '\n\n---\n\n'.join(full) + '\n'
     outputs['README.md'] = replace_block((root / 'README.md').read_text(),
         r'<!-- patterns:start -->\n(.*?)<!-- patterns:end -->', '\n'.join(rows) + '\n', 'README.md')
-    outputs['assets/catalog.js'] = replace_block((root / 'assets/catalog.js').read_text(),
-        r'^const patterns = (.*?)\n\nconst catalog =', json.dumps(entries, ensure_ascii=False, indent=2), 'catalog.js')
+    # Keep the curated first rows stable. New patterns follow in directory order.
+    order = ('feedback/refresh', 'feedback/submit-feedback', 'feedback/hover-states',
+             'overlays/menu', 'overlays/popover', 'overlays/submenu', 'overlays/tooltip',
+             'dialogs/zoom', 'dialogs/backdrop', 'forms/field-group', 'forms/input-visibility',
+             'data/wide-table', 'canvas/pan-zoom', 'navigation/progress-disclosure')
+    entries.sort(key=lambda e: order.index(e['path']) if e['path'] in order else len(order))
+    outputs['assets/catalog.js'] = 'window.atlasItems = ' + json.dumps(entries, ensure_ascii=False, indent=2) + '\n'
+    # Offline file pages cannot reliably read external style sheets through CSSOM.
+    outputs['assets/reference.js'] = 'window.atlasStyles = ' + json.dumps(styles, ensure_ascii=False, indent=2) + '\n'
     for name in outputs:
         require((root / name).resolve() == root / name, f'生成目标不能是符号链接 {name}')
     return {name: value for name, value in outputs.items()

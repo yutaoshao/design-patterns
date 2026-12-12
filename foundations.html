@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计基础 · 交互图鉴</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/layout.css">
+  <link rel="stylesheet" href="assets/foundations.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/layout.js"></script>
+  <script defer src="assets/foundations.js"></script>
+</head>
+<body data-page="foundations">
+  <main class="wrap foundations">
+    <div class="intro">
+      <div>
+        <h1>设计基础 <span lang="en">Foundations</span></h1>
+        <p>用黑白灰建立层次，在关键反馈处保留颜色。下方示例会随主题切换。</p>
+      </div>
+      <a class="foundation-link" href="docs/DESIGN.md">基础规范 Markdown <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <nav class="foundation-jumps" aria-label="本页分区">
+      <a href="#colors">颜色与主题</a>
+      <a href="#type">字体与排版</a>
+      <a href="#space">间距与层次</a>
+      <a href="#motion">动效</a>
+      <a href="#controls">控件与光标</a>
+    </nav>
+
+    <section class="foundation-section" id="colors" aria-labelledby="colors-title">
+      <div class="foundation-head">
+        <div>
+          <h2 id="colors-title">颜色与主题</h2>
+          <p>选择色卡可复制当前主题的色值。</p>
+        </div>
+        <span class="foundation-status" id="color-result" role="status"></span>
+      </div>
+
+      <div class="swatch-board">
+        <button class="color-swatch" type="button" data-token="--paper">
+          <span class="swatch-color" style="--sample:var(--paper)"></span>
+          <span class="swatch-label"><span>页面背景</span><code>#fff</code></span>
+          <span class="swatch-token">--paper</span>
+        </button>
+        <button class="color-swatch" type="button" data-token="--panel">
+          <span class="swatch-color" style="--sample:var(--panel)"></span>
+          <span class="swatch-label"><span>面板</span><code>#fff</code></span>
+          <span class="swatch-token">--panel</span>
+        </button>
+        <button class="color-swatch" type="button" data-token="--side">
+          <span class="swatch-color" style="--sample:var(--side)"></span>
+          <span class="swatch-label"><span>侧栏</span><code>#fafafa</code></span>
+          <span class="swatch-token">--side</span>
+        </button>
+        <button class="color-swatch" type="button" data-token="--line">
+          <span class="swatch-color" style="--sample:var(--line)"></span>
+          <span class="swatch-label"><span>分隔线</span><code>#e7e7e7</code></span>
+          <span class="swatch-token">--line</span>
+        </button>
+        <button class="color-swatch" type="button" data-token="--ink">
+          <span class="swatch-color" style="--sample:var(--ink)"></span>
+          <span class="swatch-label"><span>主文字</span><code>#191919</code></span>
+          <span class="swatch-token">--ink</span>
+        </button>
+        <button class="color-swatch" type="button" data-token="--muted">
+          <span class="swatch-color" style="--sample:var(--muted)"></span>
+          <span class="swatch-label"><span>辅助文字</span><code>#696969</code></span>
+          <span class="swatch-token">--muted</span>
+        </button>
+        <button class="color-swatch" type="button" data-token="--soft">
+          <span class="swatch-color" style="--sample:var(--soft)"></span>
+          <span class="swatch-label"><span>悬停与选中</span><code>#f1f1f1</code></span>
+          <span class="swatch-token">--soft</span>
+        </button>
+        <button class="color-swatch" type="button" data-token="--accent">
+          <span class="swatch-color" style="--sample:var(--accent)"></span>
+          <span class="swatch-label"><span>链接与焦点</span><code>#216ac5</code></span>
+          <span class="swatch-token">--accent</span>
+        </button>
+      </div>
+
+      <div class="semantic-strip" aria-label="语义色示例">
+        <span><i class="tone-success" aria-hidden="true"></i>成功</span>
+        <span><i class="tone-warning" aria-hidden="true"></i>警告</span>
+        <span><i class="tone-error" aria-hidden="true"></i>错误</span>
+      </div>
+    </section>
+
+    <section class="foundation-section" id="type" aria-labelledby="type-title">
+      <div class="foundation-head">
+        <div>
+          <h2 id="type-title">字体与排版</h2>
+          <p>用系统字体、字号和字重区分内容层次。</p>
+        </div>
+      </div>
+      <div class="foundation-panel type-specimens">
+        <div><span class="type-major">海岛旅行笔记</span><code>主标题 · 32 px</code></div>
+        <div><span class="type-subtitle" lang="en">Island Notes</span><code>英文副题 · 16 px</code></div>
+        <div><span class="type-section">行前准备</span><code>区块标题 · 20 px</code></div>
+        <div><span class="type-body">周六上午乘船出发，沿海岸步行至灯塔。</span><code>正文 · 16 px / 1.6</code></div>
+        <div><span class="type-caption">上次更新于周三</span><code>辅助文字 · 13 px</code></div>
+        <div><code class="type-code">notes / island.md</code><code>代码 · 14 px 等宽</code></div>
+      </div>
+    </section>
+
+    <section class="foundation-section" id="space" aria-labelledby="space-title">
+      <div class="foundation-head">
+        <div>
+          <h2 id="space-title">间距、圆角与阴影</h2>
+          <p>间距以 4px 为起点。圆角和阴影用来区分容器层级。</p>
+        </div>
+      </div>
+      <div class="foundation-panel spacing-panel">
+        <div class="specimen-toolbar">
+          <h3>控件间距</h3>
+          <div class="foundation-switch" id="spacing-choices" role="group" aria-label="控件间距">
+            <button type="button" data-gap="4" aria-pressed="false">4 px</button>
+            <button type="button" data-gap="8" aria-pressed="true">8 px</button>
+            <button type="button" data-gap="12" aria-pressed="false">12 px</button>
+            <button type="button" data-gap="24" aria-pressed="false">24 px</button>
+          </div>
+        </div>
+        <div class="spacing-example" id="spacing-example" aria-hidden="true">
+          <span>上一页</span><span>下一页</span>
+        </div>
+        <div class="surface-specimens">
+          <div><span class="surface surface-control"></span><b>按钮</b><code>8–10 px</code></div>
+          <div><span class="surface surface-panel"></span><b>面板</b><code>12–14 px</code></div>
+          <div><span class="surface surface-dialog"></span><b>弹窗</b><code>16 px · 轻阴影</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="foundation-section" id="motion" aria-labelledby="motion-title">
+      <div class="foundation-head">
+        <div>
+          <h2 id="motion-title">动效</h2>
+          <p>悬停一般用 120–180ms。弹窗缩放可以放到约 300ms。</p>
+        </div>
+      </div>
+      <div class="foundation-panel motion-panel">
+        <div class="specimen-toolbar">
+          <h3>比较出现速度</h3>
+          <div class="motion-controls">
+            <label><input id="motion-reduced" type="checkbox"> 减少动态效果</label>
+            <button type="button" class="outline" id="motion-play"><span aria-hidden="true">▷</span> 播放</button>
+          </div>
+        </div>
+        <div class="motion-samples">
+          <div><span class="motion-surface" data-ms="120">悬停</span><code>120 ms</code></div>
+          <div><span class="motion-surface" data-ms="180">浮层</span><code>180 ms</code></div>
+          <div><span class="motion-surface" data-ms="300">弹窗</span><code>300 ms</code></div>
+        </div>
+        <div class="foundation-status motion-status" id="motion-result" role="status"></div>
+      </div>
+    </section>
+
+    <section class="foundation-section" id="controls" aria-labelledby="controls-title">
+      <div class="foundation-head">
+        <div>
+          <h2 id="controls-title">控件与光标</h2>
+          <p>把鼠标移到不同区域，再用 Tab 对比键盘焦点。</p>
+        </div>
+      </div>
+      <div class="foundation-panel">
+        <div class="cursor-board">
+          <div>
+            <span class="cursor-target cursor-read">只读文字</span>
+            <code>default · 箭头</code>
+          </div>
+          <div>
+            <a class="cursor-target cursor-link" href="#motion">查看动效</a>
+            <code>pointer · 手型</code>
+          </div>
+          <div>
+            <input class="cursor-target" aria-label="光标示例输入框" type="text" placeholder="在此输入">
+            <code>text · I 字</code>
+          </div>
+        </div>
+        <div class="specimen-toolbar button-specimen">
+          <h3>按钮状态</h3>
+          <div class="button-samples">
+            <button class="foundation-primary" type="button" id="sample-save">保存</button>
+            <button class="outline" type="button" id="sample-reset">重置</button>
+            <button class="outline" type="button" disabled>暂不可用</button>
+          </div>
+        </div>
+        <div class="foundation-status button-status" id="button-result" role="status"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

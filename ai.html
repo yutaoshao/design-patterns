@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>AI 接入 · 交互图鉴</title>
+  <link rel="icon" href="assets/mark.svg" /><link
+    rel="stylesheet"
+    href="assets/site.css"
+  /><link rel="stylesheet" href="assets/layout.css" />
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/layout.js"></script>
+  <body data-page="ai">
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>AI 接入 <span>Integration</span></h1>
+          <p>选好模式，写下你想要的效果，把生成的提示词复制给 AI 编程助手。</p>
+        </div>
+      </div>
+      <div class="composer">
+        <div>
+          <label for="choice">选择模式</label
+          ><select id="choice">
+            <option value="">让 AI 按需求选择</option>
+          </select>
+          <label for="wish">你的需求</label
+          ><textarea id="wish" rows="4">
+点击刷新时让图标旋转，完成后给出轻提示。</textarea
+          >
+          <label
+            ><input type="checkbox" checked id="styleOpt" />
+            使用极简中性设计规范</label
+          >
+        </div>
+        <div id="airesult"></div>
+      </div>
+      <h2 class="refsTitle">规范与索引</h2>
+      <div id="resources"></div>
+    </main>
+  </body>
+</html>
