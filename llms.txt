@@ -1,0 +1,40 @@
+# 交互图鉴 · Design Patterns
+
+> 面向 AI 编程助手的中文交互设计模式库。按用户的日常描述选取可组合的行为规范。
+
+先判断适用条件和例外，按需读取条目。沿用目标项目组件和视觉风格，按验收清单验证。示例数据与计时只用于演示。
+
+## 接入指南
+
+- [如何选择、组合和验证模式](https://yutaoshao.github.io/design-patterns/docs/integration.md)
+
+## 画布与图形
+
+- [画布缩放与平移](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/README.md): 我想滚轮放大路线图，再拖到其他地方看细节，最后能一键恢复全图。 放大 缩小 拖拽 拖动 平移 滚轮 路线图 海岛 组合 恢复全图 大图 查看图片 pan zoom Pan and Zoom
+
+## 数据展示
+
+- [宽表横滚](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/README.md): 表格太宽了，我想左右翻看数据，还能一直看见每一行的名字。 表格 横滚 固定列 末列 左右滚动 首列 识别字段 table scroll sticky Horizontal Table Scrolling
+
+## 弹窗与浮层
+
+- [遮罩点击关闭](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/README.md): 我想点窗口外面的灰色区域就退出，但拖图片时手滑到外面也别关掉。 模态框 点击外部 关闭 遮罩 拖动误关闭 Esc 灰色区域 mask dismiss backdrop Light Dismiss
+- [弹窗缩放过渡](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/README.md): 我点查看时，希望窗口像从按钮里打开，关掉时再收回去。 弹窗 缩放 渐显 动效 动画 按钮展开 收回 模态框 modal zoom transition
+
+## 操作反馈
+
+- [刷新反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/README.md): 我点刷新后，想看到按钮转圈，知道更新真的完成了，失败也能再试一次。 刷新 手动刷新 重新加载 加载 转圈 防重复点击 成功提示 轻提示 loading refresh toast message Refresh Feedback
+- [提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/README.md): 我点保存以后，想知道系统正在处理还是已经保存，出错时也不用重填。 提交 保存 等待 重试 成功 失败 防重复提交 表单 进度 submit success pending Submit Feedback
+
+## 表单与输入
+
+- [表单分组](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/README.md): 我关闭一个设置时，想让下面的选项一起停用，重新打开还能接着填写。 表单 分组 禁用 校验 开关 保留原值 动态必填 不参与提交 fieldset field group
+- [输入显隐与清空](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/README.md): 我想临时看一下输的短码，输错时可以一键清空后直接重输。 输入 密码 显隐 清空 短码 显示 隐藏 一键重输 password reveal clear Input Visibility and Clear
+
+## 导航与进度
+
+- [进度折叠](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/README.md): 我想一眼知道现在做到哪一步，有需要时再展开看完整流程。 步骤 折叠 当前 进度 展开 收起 多步骤 任务状态 progress disclosure
+
+## Optional
+
+- [完整规范](https://yutaoshao.github.io/design-patterns/llms-full.txt): 需要离线阅读或跨模式比较时使用。

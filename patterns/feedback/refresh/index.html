@@ -12,6 +12,7 @@
   <script defer src="../../../assets/site.js"></script>
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
+  <link rel="alternate" type="text/markdown" href="README.md">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -99,11 +100,10 @@
       <div id="spec">
         <h2>手动刷新</h2>
         <dl>
-          <dt>适用场景</dt><dd>适合手动更新列表或详情，即使内容没有变化，也能确认刷新已完成。后台自动刷新时省略成功提示。</dd>
-          <dt>刷新中</dt><dd>点击后立即让按钮内的图标旋转，保持按钮宽度和原内容不变。请求结束前忽略重复点击。</dd>
-          <dt>刷新成功</dt><dd>先更新内容，再停止旋转并恢复按钮。在页面顶部居中显示带对勾的简短提示，约 2.5 秒后自动消失。</dd>
-          <dt>刷新失败</dt><dd>保留原内容，停止旋转并恢复按钮。说明失败原因和重试方式，需要处理的问题应在页面上持续显示。</dd>
-          <dt>无障碍</dt><dd>保留键盘焦点，向读屏软件播报进度和结果。开启减少动态效果时，用文字代替旋转。</dd>
+          <dt>加载</dt><dd>点击后立即让按钮内的图标旋转，保持按钮宽度和原有内容，期间忽略重复触发。</dd>
+          <dt>成功</dt><dd>新内容就绪后更新页面并恢复按钮，即使内容相同也在顶部居中显示短暂的成功提示。</dd>
+          <dt>失败</dt><dd>保留旧内容并恢复按钮，说明原因和重试方法，需处理的问题在页面上持续可见。</dd>
+          <dt>无障碍</dt><dd>保留键盘焦点，播报进度和结果，启用减少动态效果时以文字替代旋转。</dd>
         </dl>
       </div>
       <div id="source" hidden>

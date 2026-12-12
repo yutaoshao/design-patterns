@@ -13,6 +13,7 @@
   <script defer src="../../../assets/site.js"></script>
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
+  <link rel="alternate" type="text/markdown" href="README.md">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -89,10 +90,10 @@
       <div id="spec">
         <h2>表单分组</h2>
         <dl>
-          <dt>适用场景</dt><dd>多个字段共同受一个配置选项控制，并具有明确的业务关系。</dd>
-          <dt>成组启用</dt><dd>关闭时禁用该组字段并暂停校验。这些字段不参与提交，但原值保留在表单中。重新启用后还原字段和必填检查。</dd>
-          <dt>焦点</dt><dd>开关放在受控区域外。若焦点在将被禁用的组内，移回开关。</dd>
-          <dt>验证</dt><dd>清空轨道名称再保存。开启环境声时会提示必填，关闭后可以保存静音设置。</dd>
+          <dt>关闭</dt><dd>成组禁用受控字段，暂停校验并从本次提交中排除这些字段，同时保留表单中的原值。</dd>
+          <dt>重新启用</dt><dd>恢复已有输入、可编辑状态和该组适用的必填检查。</dd>
+          <dt>焦点</dt><dd>开关设在受控区域之外，当焦点仍在即将禁用的字段内时移回开关。</dd>
+          <dt>状态说明</dt><dd>用可见的分组标题说明哪些字段受开关控制，禁用状态对键盘和读屏软件同样有效。</dd>
         </dl>
       </div>
       <div id="source" hidden>

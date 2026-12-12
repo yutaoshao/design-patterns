@@ -18,6 +18,7 @@
     <script defer src="../../../assets/site.js"></script>
     <script defer src="../../../assets/catalog.js"></script>
     <script defer src="demo.js"></script>
+    <link rel="alternate" type="text/markdown" href="README.md">
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -106,16 +107,9 @@
         <div id="spec">
           <h2>遮罩点击关闭</h2>
           <dl>
-            <dt>适用场景</dt>
-            <dd>
-              适合只读预览和可随时退出的内容。有未保存的编辑时，应先保护用户输入。
-            </dd>
-            <dt>点击判断</dt>
-            <dd>
-              仅当主指针在遮罩按下并在遮罩松开才关闭。点弹窗内的空白处、拖出画布松开都保持打开。
-            </dd>
-            <dt>键盘</dt>
-            <dd>提供可聚焦的关闭按钮和 Esc 入口。关闭后回到原来的触发按钮。</dd>
+            <dt>关闭条件</dt><dd>同一个主指针在遮罩按下并在遮罩松开时关闭弹窗。</dd>
+            <dt>保留条件</dt><dd>点击弹窗内空白、从画布拖到遮罩后松开或指针取消时，弹窗保持打开。</dd>
+            <dt>键盘</dt><dd>关闭按钮可以聚焦，支持 Esc 关闭，退出后把焦点还给原入口。</dd>
           </dl>
         </div>
         <div id="source" hidden>

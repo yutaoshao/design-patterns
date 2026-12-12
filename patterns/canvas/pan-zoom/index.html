@@ -18,6 +18,7 @@
     <script defer src="../../../assets/site.js"></script>
     <script defer src="../../../assets/catalog.js"></script>
     <script defer src="demo.js"></script>
+    <link rel="alternate" type="text/markdown" href="README.md">
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -106,17 +107,10 @@
         <div id="spec">
           <h2>画布缩放与平移</h2>
           <dl>
-            <dt>缩放</dt>
-            <dd>
-              滚轮围绕指针缩放，按钮围绕中心缩放。以完整适配为 100%，最大放大到
-              500%。
-            </dd>
-            <dt>移动</dt>
-            <dd>
-              按住主键平移，拖出边缘仍跟踪指针。限制位移，避免整张图拖出视野。
-            </dd>
-            <dt>恢复</dt>
-            <dd>双击或选择「适应窗口」复位。方向键平移，加减键缩放。</dd>
+            <dt>缩放</dt><dd>滚轮围绕指针缩放，按钮和键盘则围绕视口中心缩放，显示当前倍率，到达边界时禁用对应按钮。</dd>
+            <dt>移动</dt><dd>按住主键平移，拖出边缘仍跟踪指针，松开后停止，并限制位移以免整张图脱离视野。</dd>
+            <dt>恢复</dt><dd>双击画布或选择「适应窗口」恢复居中的全图视角。</dd>
+            <dt>键盘</dt><dd>提供可聚焦的操作入口，方向键平移，加减键缩放，使用户无需鼠标也能查看细节。</dd>
           </dl>
         </div>
         <div id="source" hidden>

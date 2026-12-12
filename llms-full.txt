@@ -1,0 +1,481 @@
+# 交互图鉴 · 完整交互规范
+
+---
+
+# Agent 接入指南
+
+> 从用户希望看到的结果出发。用户不必先知道组件名称、框架或交互术语。
+
+## 选择入口
+
+在线先读 [llms.txt](https://yutaoshao.github.io/design-patterns/llms.txt)，再读取最相关的 Markdown。若已经拿到完整规范，直接按标题或 ID 定位，无需重复下载。本地先读根目录 llms.txt，把条目 ID 拼成 `patterns/<ID>/README.md`。离线时，完整规范里的在线资源路径去掉站点前缀后就是仓库相对路径。
+
+## 判断与实现
+
+1. 把需求拆成触发动作、等待过程、结果和恢复方式。用口语描述、同义词和英文名检索，结合「不适用场景」排除误匹配。若库中没有匹配项，说明缺口。
+2. 确认是否会保存数据、丢失输入或重复执行。只有影响行为的关键条件不明确时才提问，使用用户听得懂的选择。
+3. 阅读目标项目对界面、权限、验证和发布的约定。复用已有组件与样式。把规范中的动作映射到真实事件、请求状态和异常。示例中的模拟延时、内容和数值不直接进入产品。
+4. 按验收清单测试实际页面。把清单中的虚构对象和演示按钮替换为目标系统的真实控件，保留预期行为。组合多个模式时补测它们的交界处，尤其是焦点、键盘、快速连续操作、错误恢复和减少动态效果。
+5. 交付时列出采用的模式、可复现操作与结果、未验证项。只报告实际执行的验证。
+
+## 示例
+
+“点一下转圈，结束后告诉我好了。” 如果操作只重新取数，选 feedback/refresh。如果操作会新建或保存数据，选 feedback/submit-feedback，并确认重复提交的处理方式。
+
+“点开看大图，放大后能拖，点旁边关掉。” 组合 dialogs/zoom、canvas/pan-zoom 和 dialogs/backdrop。鼠标从画布内按下、拖到遮罩松开时应保留弹窗。单击遮罩才关闭。若弹窗中还有未保存的修改，先明确如何保留输入。
+
+“关掉这一组，过会儿再开。” 如果关掉后不再提交该组字段，选 forms/field-group。若只想收起内容继续查看当前步骤，参考 navigation/progress-disclosure，不能擅自禁用字段。
+
+---
+
+# 画布缩放与平移
+
+> 我想滚轮放大路线图，再拖到其他地方看细节，最后能一键恢复全图。
+
+- ID：canvas/pan-zoom
+- 分类：画布与图形
+- 英文名：Pan and Zoom
+- 关键词：放大 缩小 拖拽 拖动 平移 滚轮 路线图 海岛 组合 恢复全图 大图 查看图片 pan zoom
+
+## 适用场景
+
+地图、路线图或关系图超过视口可读范围，用户需要在整体布局和细节间切换。
+
+## 不适用场景
+
+普通页面和宽表优先沿用自然滚动。画布有编辑工具时，应区分移动视口、拖动图形及编辑操作。
+
+## 交互规范
+
+- **缩放** 滚轮围绕指针缩放，按钮和键盘则围绕视口中心缩放，显示当前倍率，到达边界时禁用对应按钮。
+- **移动** 按住主键平移，拖出边缘仍跟踪指针，松开后停止，并限制位移以免整张图脱离视野。
+- **恢复** 双击画布或选择「适应窗口」恢复居中的全图视角。
+- **键盘** 提供可聚焦的操作入口，方向键平移，加减键缩放，使用户无需鼠标也能查看细节。
+
+## 可配置项
+
+可设置初始视角、最小和最大倍率、按钮步长、平移边界及复位方式。本演示以适应窗口为 100%，最高 500%，视口尺寸变化后重新适配。
+
+## 实现约束
+
+参考接口 `bindPanZoom({ panel, view, map, plus, minus, reset, percent })`。示例使用有 `viewBox` 的 SVG，视口裁切溢出并设置 `touch-action: none`，打开后调用返回的适配函数。给操作按钮和视口提供可访问名称，只在有明确画布交互时拦截滚轮，避免影响页面滚动与浏览器缩放。平移期间保留指针捕获。
+
+## 验收清单
+
+- [ ] 打开路线图后确认全图可见，倍率显示 100%。
+- [ ] 把指针移到图上一处并滚轮放大，确认该处仍靠近指针，继续放大时不超过 500%。
+- [ ] 放大后拖动画布，拖出边界并松开，确认平移可用且弹窗没有关闭。
+- [ ] 用方向键和加减键查看细节，再双击画布或用「适应窗口」恢复全图和 100% 倍率。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/pan-zoom.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/assets/island/demo.js)
+- [参考代码展示](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/assets/island/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/preview.png)
+- [相关模式 · 弹窗缩放过渡](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/README.md)
+- [相关模式 · 遮罩点击关闭](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/README.md)
+
+---
+
+# 宽表横滚
+
+> 表格太宽了，我想左右翻看数据，还能一直看见每一行的名字。
+
+- ID：data/wide-table
+- 分类：数据展示
+- 英文名：Horizontal Table Scrolling
+- 关键词：表格 横滚 固定列 末列 左右滚动 首列 识别字段 table scroll sticky
+
+## 适用场景
+
+表格包含多列，横向滚动时仍需保留每一行的识别字段，例如放映计划的片名。
+
+## 不适用场景
+
+能在当前容器舒适显示的少量列无需滚动控件。需打印完整数据时另行确保末列在打印版面可见。
+
+## 交互规范
+
+- **范围** 只让表格容器横向滚动，保留原有表头和单元格关系。
+- **固定列** 固定识别列并给它实色背景，避免滚动内容与识别文字重叠。
+- **边界** 让用户知道还能往哪边滚，到边界后标记该方向不可用并保留键盘焦点。
+- **键盘** 滚动区域可以聚焦，左右方向键逐段滚动，Home 和 End 跳到两端。
+
+## 可配置项
+
+可按数据列宽及容器尺寸决定是否开启横滚、固定哪一列及每次滚动距离。本演示可切换常规或窄容器。
+
+## 实现约束
+
+参考接口 `bindWideTable({ region, left, right })`，传入可聚焦、有名称的滚动区域及左右按钮。用 CSS 管理滚动裁切与固定列。滚动中及容器尺寸变化后都应同步两端的可用状态。参考示例采用从左到右的列顺序，适配从右到左的布局时需验证边界与键盘方向。
+
+## 验收清单
+
+- [ ] 切换到「窄容器」，连续点「向右」直到看见最后一列「雨天备选」，确认片名一直可辨。
+- [ ] 确认只有表格区域横滚，最右端的「向右」标为不可用，焦点不丢失。
+- [ ] 聚焦表格区域，确认方向键可滚动，Home 和 End 分别跳至两端。
+- [ ] 点击演示的「重置」并确认返回起点，滚动按钮与实际边界一致。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/scroll.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/preview.png)
+- [相关模式 · 画布缩放与平移](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/README.md)
+
+---
+
+# 遮罩点击关闭
+
+> 我想点窗口外面的灰色区域就退出，但拖图片时手滑到外面也别关掉。
+
+- ID：dialogs/backdrop
+- 分类：弹窗与浮层
+- 英文名：Light Dismiss
+- 关键词：模态框 点击外部 关闭 遮罩 拖动误关闭 Esc 灰色区域 mask dismiss backdrop
+
+## 适用场景
+
+随时可退出的只读预览，例如路线图、图片或无编辑状态的说明弹窗。
+
+## 不适用场景
+
+表单有未保存输入、弹窗要求确认重要操作或任务中断会造成损失时，应保护当前状态，可禁用遮罩关闭或提供确认流程。
+
+## 交互规范
+
+- **关闭条件** 同一个主指针在遮罩按下并在遮罩松开时关闭弹窗。
+- **保留条件** 点击弹窗内空白、从画布拖到遮罩后松开或指针取消时，弹窗保持打开。
+- **键盘** 关闭按钮可以聚焦，支持 Esc 关闭，退出后把焦点还给原入口。
+
+## 可配置项
+
+可按业务状态启用遮罩关闭。关闭动画和保存确认由统一的关闭流程管理。此演示使用无需保存的海岛路线图。
+
+## 实现约束
+
+参考接口 `bindBackdrop(modal, dismiss)`，传入原生模态对话框及产品自己的关闭函数。参考实现检查事件目标、窗口边界及指针编号。遮罩、关闭按钮和 Esc 应共用关闭流程，使焦点归还及未保存校验始终一致。
+
+## 验收清单
+
+- [ ] 打开路线图，点击窗口外灰色遮罩，确认弹窗关闭且焦点回到原按钮。
+- [ ] 重新打开，点击弹窗内空白，再按住画布拖出后松开，确认两次均保持打开。
+- [ ] 分别用 Esc 和关闭按钮退出，确认都能关闭并恢复入口焦点。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/backdrop.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/assets/island/demo.js)
+- [参考代码展示](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/assets/island/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/preview.png)
+- [相关模式 · 弹窗缩放过渡](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/README.md)
+- [相关模式 · 画布缩放与平移](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/README.md)
+
+---
+
+# 弹窗缩放过渡
+
+> 我点查看时，希望窗口像从按钮里打开，关掉时再收回去。
+
+- ID：dialogs/zoom
+- 分类：弹窗与浮层
+- 英文名：Zoom Transition
+- 关键词：弹窗 缩放 渐显 动效 动画 按钮展开 收回 模态框 modal zoom transition
+
+## 适用场景
+
+由明确入口打开的模态预览，空间过渡可以提示内容来自何处以及关闭后会回到哪里。
+
+## 不适用场景
+
+频繁触发且需要立即操作的提示，适合直接呈现。用户选择减少动态效果时，应立即显示或关闭弹窗。
+
+## 交互规范
+
+- **打开** 指针触发时从点击位置展开，键盘触发时以入口按钮中心为原点，遮罩随弹窗淡入。
+- **关闭** 反向收回至触发点，结束后把焦点交还入口，重复关闭仅执行一次。
+- **焦点** 弹窗打开后焦点进入窗口，支持 Esc 和可聚焦的关闭按钮。
+- **动效偏好** 系统启用减少动态效果时立即切换，慢放仅用于演示观察。
+
+## 可配置项
+
+缩放幅度、时长、缓动与遮罩颜色由产品决定。演示通常约 300 毫秒展开，开启慢放可清楚看到起点和回收过程。
+
+## 实现约束
+
+参考接口 `bindZoomDialog(modal, trigger, closeButton, isSlow, afterOpen)`。传入原生模态对话框、入口、关闭按钮、读取慢放状态的函数和打开后执行的布局函数，返回统一关闭函数。可以使用目标组件库的等效实现。保持模态焦点管理，动画仅使用缩放与透明度，并读取 `prefers-reduced-motion`。
+
+## 验收清单
+
+- [ ] 开启「慢放动效」并点击「查看路线图」，确认窗口从点击位置展开且遮罩淡入。
+- [ ] 用键盘触发同一入口，确认窗口从按钮中心展开且焦点进入弹窗。
+- [ ] 按 Esc 并在过渡中再次触发关闭，确认弹窗只关闭一次并把焦点还给入口。
+- [ ] 开启系统减少动态效果后再试，确认打开与关闭均无需等待过渡。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/zoom.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/assets/island/demo.js)
+- [参考代码展示](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/assets/island/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/preview.png)
+- [相关模式 · 遮罩点击关闭](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/README.md)
+
+---
+
+# 刷新反馈
+
+> 我点刷新后，想看到按钮转圈，知道更新真的完成了，失败也能再试一次。
+
+- ID：feedback/refresh
+- 分类：操作反馈
+- 英文名：Refresh Feedback
+- 关键词：刷新 手动刷新 重新加载 加载 转圈 防重复点击 成功提示 轻提示 loading refresh toast message
+
+## 适用场景
+
+用户主动重新获取列表、详情或看板的数据，尤其是刷新后内容可能和原来一样。
+
+## 不适用场景
+
+首次加载没有旧内容可保留。后台自动更新一般无需成功提示。耗时较长且可离开页面的任务应单独展示进度。
+
+## 交互规范
+
+- **加载** 点击后立即让按钮内的图标旋转，保持按钮宽度和原有内容，期间忽略重复触发。
+- **成功** 新内容就绪后更新页面并恢复按钮，即使内容相同也在顶部居中显示短暂的成功提示。
+- **失败** 保留旧内容并恢复按钮，说明原因和重试方法，需处理的问题在页面上持续可见。
+- **无障碍** 保留键盘焦点，播报进度和结果，启用减少动态效果时以文字替代旋转。
+
+## 可配置项
+
+按钮可显示图标和文字，也可只用带无障碍名称的图标。提示位置、文案和持续时间遵守所在产品的约定。本演示的成功提示约 2.5 秒后消失，响应时长和失败开关仅用于体验。
+
+## 实现约束
+
+参考接口 `bindRefresh(button, load, render, notify)`。异步 `load()` 返回新数据或抛出错误，`render(data)` 用有效结果替换原内容，`notify(state, message, error?)` 接收 `busy`、`success` 或 `error`。真实请求的进度以请求状态为准。优先复用现有按钮和提示组件。
+
+## 验收清单
+
+- [ ] 将演示的「响应时间」设为 3 秒并连点「刷新」，确认旧配色与按钮宽度保持，结束后只切换一组配色。
+- [ ] 成功后确认按钮恢复、出现轻提示，提示随后自动消失。
+- [ ] 打开「模拟失败」并刷新，确认旧配色保留、提示说明重试方法。关掉模拟失败后再次刷新，应成功换色。
+- [ ] 以键盘触发刷新，确认焦点保留。系统开启减少动态效果时，确认加载提示依然可见且图标不旋转。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/refresh.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/preview.png)
+- [相关模式 · 提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/README.md)
+
+---
+
+# 提交反馈
+
+> 我点保存以后，想知道系统正在处理还是已经保存，出错时也不用重填。
+
+- ID：feedback/submit-feedback
+- 分类：操作反馈
+- 英文名：Submit Feedback
+- 关键词：提交 保存 等待 重试 成功 失败 防重复提交 表单 进度 submit success pending
+
+## 适用场景
+
+用户明确发起一次写入，例如保存资料、创建记录或发送表单，需要知道写入结果。
+
+## 不适用场景
+
+重新获取数据请用刷新反馈。持续自动保存适合通过状态文字提示。进入队列后异步完成的任务需要区分已受理和最终完成。
+
+## 交互规范
+
+- **校验** 输入未通过校验时保留表单和待修正信息，校验通过后再提交。
+- **等待** 提交后立即显示进行中并保留焦点，请求结束前拦截按钮和表单的重复提交。
+- **成功** 明确告知结果并阻止同一份内容误提交，允许再创建时提供单独入口。
+- **失败** 保留原输入，说明原因和恢复方式，恢复提交操作以便重试。
+
+## 可配置项
+
+可按操作风险决定成功后留在当前页或引导下一步，也可设置成功、等待和失败的文案。明信片场景、等待时长与模拟失败开关属于演示。
+
+## 实现约束
+
+参考接口 `bindSubmit(form, button, submit, report)`。通过 `submit(FormData)` 发起异步写入，通过 `report(state)` 呈现 `idle`、`pending`、`success` 和 `error`，返回的函数可重置状态。对可能重发的创建请求在服务端按业务语义处理幂等。前端防连点无法覆盖网络重试与跨页面并发。
+
+## 验收清单
+
+- [ ] 清空明信片内容并提交，确认显示必填提示，按钮未进入等待状态。
+- [ ] 输入内容后连续点击「寄出明信片」，确认只受理一次，等待后显示「已寄出」。
+- [ ] 重置后开启「模拟失败」，提交并确认内容保留且可重试。关闭开关后重试，应成功寄出。
+- [ ] 成功后再次激活提交按钮，确认同一份内容不会被再次处理。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/submit.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/preview.png)
+- [相关模式 · 刷新反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/README.md)
+
+---
+
+# 表单分组
+
+> 我关闭一个设置时，想让下面的选项一起停用，重新打开还能接着填写。
+
+- ID：forms/field-group
+- 分类：表单与输入
+- 英文名：Field Group
+- 关键词：表单 分组 禁用 校验 开关 保留原值 动态必填 不参与提交 fieldset field group
+
+## 适用场景
+
+一个主开关决定一组相关设置是否生效，例如启用声音后才需要提供轨道名称和备注。
+
+## 不适用场景
+
+只有一个独立开关时可直接展示。若业务要求用户确认后清空旧值，应设计相应确认和恢复方式。
+
+## 交互规范
+
+- **关闭** 成组禁用受控字段，暂停校验并从本次提交中排除这些字段，同时保留表单中的原值。
+- **重新启用** 恢复已有输入、可编辑状态和该组适用的必填检查。
+- **焦点** 开关设在受控区域之外，当焦点仍在即将禁用的字段内时移回开关。
+- **状态说明** 用可见的分组标题说明哪些字段受开关控制，禁用状态对键盘和读屏软件同样有效。
+
+## 可配置项
+
+可由产品决定初始开关状态、受控字段和启用后的校验规则。本演示仅按「环境声」控制轨道名称与备注。
+
+## 实现约束
+
+参考接口 `bindFieldGroup(toggle, group, requiredField)`，返回 `sync()` 供程序改值或重置表单后同步。演示以带 `legend` 的 `fieldset` 表达有标题的字段组，其他组件库可使用等效语义，保留禁用、校验、提交和焦点行为。接入真实服务时按开关状态解释提交数据。
+
+## 验收清单
+
+- [ ] 修改轨道名称和备注，关闭再开启环境声，确认两个值原样保留。
+- [ ] 开启环境声并清空轨道名称后保存，确认必填校验阻止提交。
+- [ ] 保持名称为空并关闭环境声后保存，确认显示「已保存静音设置」，键盘跳过禁用字段。
+- [ ] 重新开启环境声后再次保存，确认必填校验恢复。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/group.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/preview.png)
+- [相关模式 · 提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/README.md)
+
+---
+
+# 输入显隐与清空
+
+> 我想临时看一下输的短码，输错时可以一键清空后直接重输。
+
+- ID：forms/input-visibility
+- 分类：表单与输入
+- 英文名：Input Visibility and Clear
+- 关键词：输入 密码 显隐 清空 短码 显示 隐藏 一键重输 password reveal clear
+
+## 适用场景
+
+密码或短码等文本应默认遮盖，用户有主动核对或重新输入的需要。
+
+## 不适用场景
+
+普通搜索框通常只需要清空。因安全策略禁止明文显示的内容不提供显隐切换。
+
+## 交互规范
+
+- **初始** 默认遮盖内容，提供名称明确的显示与清空操作。
+- **显隐** 在同一个输入框内切换显示状态，按钮文案同步变为「显示」或「隐藏」，输入值保持不变。
+- **清空** 仅在有值时执行，清空后恢复遮盖、播报结果并把焦点放回输入框。
+- **空值** 输入为空时清空操作不可用，重新输入内容后恢复。
+
+## 可配置项
+
+可按产品需要决定提供显隐、清空或两者，以及按钮文案和是否仅在可操作时显示清空入口。默认值「WIND48」仅用于演示。
+
+## 实现约束
+
+参考接口 `bindInputActions({ input, visibility, clear, status })`，返回 `refresh()` 供程序改值后同步。控制按钮使用 `type="button"`，清空时通知表单状态更新。用有名称的控件和读屏状态区表达操作结果。密码框遮盖只影响界面可见性，不能替代对敏感数据的保护。
+
+## 验收清单
+
+- [ ] 比较显示和隐藏状态，确认按钮文本同步且输入值不变。
+- [ ] 用 Tab 聚焦清空按钮并按空格，确认输入为空、已恢复隐藏且焦点回到输入框。
+- [ ] 在空值状态再次尝试清空，确认无操作。新输一段内容后确认清空重新可用。
+- [ ] 使用演示的「重置」，确认恢复隐藏的默认短码。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/input.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/preview.png)
+- [相关模式 · 表单分组](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/README.md)
+
+---
+
+# 进度折叠
+
+> 我想一眼知道现在做到哪一步，有需要时再展开看完整流程。
+
+- ID：navigation/progress-disclosure
+- 分类：导航与进度
+- 英文名：Progress Disclosure
+- 关键词：步骤 折叠 当前 进度 展开 收起 多步骤 任务状态 progress disclosure
+
+## 适用场景
+
+顺序任务有多个阶段，需要快速确认当前阶段，同时可查阅完整进度。
+
+## 不适用场景
+
+只有一步时直接展示摘要。下一步操作依赖完整列表时，应默认显示关键信息，不依赖用户展开才能继续。
+
+## 交互规范
+
+- **摘要** 始终显示当前步骤及整体进度，推进后更新摘要，收起列表也能看到。
+- **展开** 展开时按原有顺序显示已完成、进行中和待开始的步骤。
+- **单步骤** 只有一步时直接平铺当前状态，省去折叠入口。
+- **完成** 结束后显示完成状态，保留已完成的列表供查阅。
+- **键盘** 折叠按钮可用 Tab 聚焦，并用 Enter 或空格切换，向辅助技术传达展开和当前步骤状态。
+
+## 可配置项
+
+可传入步骤名称与数量，按需决定默认是否展开。示例从收起状态开始，且只演示单条顺序任务的推进。
+
+## 实现约束
+
+参考接口 `bindProgressDisclosure({ summary, button, list, live })`。先用 `reset(titles)` 初始化步骤，再用 `advance()` 推进并获取完成状态。应用应以实际流程结果更新当前状态。折叠按钮的 `aria-expanded` 与实际可见性一致，当前步骤使用 `aria-current="step"`。
+
+## 验收清单
+
+- [ ] 选择「三个步骤」，保持收起并完成一步，确认摘要推进到第二步。
+- [ ] 用键盘展开后确认三种步骤状态对应当前进度，再收起确认摘要仍可见。
+- [ ] 完成全部步骤后确认显示完成状态，再展开时可以查看已完成的列表。
+- [ ] 切到「单个步骤」，确认无折叠入口，完成后仍显示完成状态。
+
+## 相关资源
+
+- [可操作演示](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/index.html)
+- [参考实现](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/progress.js)
+- [演示接线](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/demo.js)
+- [演示样式](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/demo.css)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/preview.png)
+- [相关模式 · 提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/README.md)

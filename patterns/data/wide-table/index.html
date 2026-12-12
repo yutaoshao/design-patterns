@@ -13,6 +13,7 @@
   <script defer src="../../../assets/site.js"></script>
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
+  <link rel="alternate" type="text/markdown" href="README.md">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -100,10 +101,10 @@
       <div id="spec">
         <h2>宽表横滚</h2>
         <dl>
-          <dt>适用场景</dt><dd>表格包含多列，且需要横向滚动时保留每一行的识别字段。</dd>
-          <dt>滚动范围</dt><dd>只让表格区域横向滚动。固定首列并给它实色背景，避免下方文字叠在一起。</dd>
-          <dt>方向提示</dt><dd>用左右按钮标明还能滚动的方向。到达边界后该方向不可用，同时保留键盘焦点。</dd>
-          <dt>验证</dt><dd>切换到窄容器，滚动到最后一列确认内容完整。聚焦表格区域，用方向键及 Home、End 再操作一遍。</dd>
+          <dt>范围</dt><dd>只让表格容器横向滚动，保留原有表头和单元格关系。</dd>
+          <dt>固定列</dt><dd>固定识别列并给它实色背景，避免滚动内容与识别文字重叠。</dd>
+          <dt>边界</dt><dd>让用户知道还能往哪边滚，到边界后标记该方向不可用并保留键盘焦点。</dd>
+          <dt>键盘</dt><dd>滚动区域可以聚焦，左右方向键逐段滚动，Home 和 End 跳到两端。</dd>
         </dl>
       </div>
       <div id="source" hidden>

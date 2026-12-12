@@ -1,58 +1,58 @@
 const patterns = [
   {
-    path: 'feedback/refresh',
-    title: '刷新反馈',
-    category: '操作反馈',
-    keywords: '加载 轻提示 loading refresh toast message',
+    "path": "canvas/pan-zoom",
+    "title": "画布缩放与平移",
+    "category": "画布与图形",
+    "keywords": "放大 缩小 拖拽 拖动 平移 滚轮 路线图 海岛 组合 恢复全图 大图 查看图片 pan zoom pan and zoom 我想滚轮放大路线图，再拖到其他地方看细节，最后能一键恢复全图。"
   },
   {
-    path: 'navigation/progress-disclosure',
-    title: '进度折叠',
-    category: '导航与进度',
-    keywords: '步骤 折叠 当前 进度 progress disclosure',
+    "path": "data/wide-table",
+    "title": "宽表横滚",
+    "category": "数据展示",
+    "keywords": "表格 横滚 固定列 末列 左右滚动 首列 识别字段 table scroll sticky horizontal table scrolling 表格太宽了，我想左右翻看数据，还能一直看见每一行的名字。"
   },
   {
-    path: 'forms/field-group',
-    title: '表单分组',
-    category: '表单与输入',
-    keywords: '表单 分组 禁用 校验 开关 fieldset field group',
+    "path": "dialogs/backdrop",
+    "title": "遮罩点击关闭",
+    "category": "弹窗与浮层",
+    "keywords": "模态框 点击外部 关闭 遮罩 拖动误关闭 esc 灰色区域 mask dismiss backdrop light dismiss 我想点窗口外面的灰色区域就退出，但拖图片时手滑到外面也别关掉。"
   },
   {
-    path: 'feedback/submit-feedback',
-    title: '提交反馈',
-    category: '操作反馈',
-    keywords: '提交 保存 等待 重试 成功 失败 submit success pending',
+    "path": "dialogs/zoom",
+    "title": "弹窗缩放过渡",
+    "category": "弹窗与浮层",
+    "keywords": "弹窗 缩放 渐显 动效 动画 按钮展开 收回 模态框 modal zoom transition 我点查看时，希望窗口像从按钮里打开，关掉时再收回去。"
   },
   {
-    path: 'forms/input-visibility',
-    title: '输入显隐与清空',
-    category: '表单与输入',
-    keywords: '输入 密码 显隐 清空 短码 password reveal clear',
+    "path": "feedback/refresh",
+    "title": "刷新反馈",
+    "category": "操作反馈",
+    "keywords": "刷新 手动刷新 重新加载 加载 转圈 防重复点击 成功提示 轻提示 loading refresh toast message refresh feedback 我点刷新后，想看到按钮转圈，知道更新真的完成了，失败也能再试一次。"
   },
   {
-    path: 'data/wide-table',
-    title: '宽表横滚',
-    category: '数据展示',
-    keywords: '表格 横滚 固定列 末列 table scroll sticky',
+    "path": "feedback/submit-feedback",
+    "title": "提交反馈",
+    "category": "操作反馈",
+    "keywords": "提交 保存 等待 重试 成功 失败 防重复提交 表单 进度 submit success pending submit feedback 我点保存以后，想知道系统正在处理还是已经保存，出错时也不用重填。"
   },
   {
-    path: 'dialogs/zoom',
-    title: '弹窗缩放过渡',
-    category: '弹窗与浮层',
-    keywords: '动效 渐显 动画 modal zoom transition',
+    "path": "forms/field-group",
+    "title": "表单分组",
+    "category": "表单与输入",
+    "keywords": "表单 分组 禁用 校验 开关 保留原值 动态必填 不参与提交 fieldset field group 我关闭一个设置时，想让下面的选项一起停用，重新打开还能接着填写。"
   },
   {
-    path: 'dialogs/backdrop',
-    title: '遮罩点击关闭',
-    category: '弹窗与浮层',
-    keywords: '模态框 点击外部 关闭 mask dismiss backdrop',
+    "path": "forms/input-visibility",
+    "title": "输入显隐与清空",
+    "category": "表单与输入",
+    "keywords": "输入 密码 显隐 清空 短码 显示 隐藏 一键重输 password reveal clear input visibility and clear 我想临时看一下输的短码，输错时可以一键清空后直接重输。"
   },
   {
-    path: 'canvas/pan-zoom',
-    title: '画布缩放与平移',
-    category: '画布与图形',
-    keywords: '放大 拖拽 拖动 平移 滚轮 路线图 海岛 组合 pan zoom',
-  },
+    "path": "navigation/progress-disclosure",
+    "title": "进度折叠",
+    "category": "导航与进度",
+    "keywords": "步骤 折叠 当前 进度 展开 收起 多步骤 任务状态 progress disclosure 我想一眼知道现在做到哪一步，有需要时再展开看完整流程。"
+  }
 ]
 
 const catalog = document.querySelector('#catalog')

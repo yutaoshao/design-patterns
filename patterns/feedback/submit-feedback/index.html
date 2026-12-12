@@ -13,6 +13,7 @@
   <script defer src="../../../assets/site.js"></script>
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
+  <link rel="alternate" type="text/markdown" href="README.md">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -88,10 +89,10 @@
       <div id="spec">
         <h2>提交反馈</h2>
         <dl>
-          <dt>等待</dt><dd>通过本地校验后立即显示进行中，并保留焦点。请求完成前拦截再次提交，包括在输入框内按 Enter。</dd>
-          <dt>成功</dt><dd>明确显示成功结果，控制重复提交。若允许创建另一条记录，提供单独的入口。</dd>
-          <dt>失败</dt><dd>保留原输入，解释原因和恢复方式。恢复按钮可用状态，让用户直接重试。</dd>
-          <dt>接口边界</dt><dd>真实服务需按请求语义考虑重复提交，例如用幂等键保护创建记录。演示结果在本地模拟。</dd>
+          <dt>校验</dt><dd>输入未通过校验时保留表单和待修正信息，校验通过后再提交。</dd>
+          <dt>等待</dt><dd>提交后立即显示进行中并保留焦点，请求结束前拦截按钮和表单的重复提交。</dd>
+          <dt>成功</dt><dd>明确告知结果并阻止同一份内容误提交，允许再创建时提供单独入口。</dd>
+          <dt>失败</dt><dd>保留原输入，说明原因和恢复方式，恢复提交操作以便重试。</dd>
         </dl>
       </div>
       <div id="source" hidden>

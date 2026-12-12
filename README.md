@@ -1,32 +1,55 @@
-# 交互图鉴
+# 交互图鉴 · Design Patterns
 
-[在线体验](https://yutaoshao.github.io/design-patterns/) · [产品定位](docs/PRODUCT.md) · [展示约定](docs/DESIGN.md)
+用自己的话描述你想要的效果，让 AI 编程助手查找做法、适配你的项目，再逐项验证。你可以先在 [交互图鉴](https://yutaoshao.github.io/design-patterns/) 里亲手试一遍，不需要知道动画或组件叫什么。
 
-一本可以动手试的中文交互设计作品集。每件作品包含独立演示、交互规范和可复用的实现。下载仓库后，直接用浏览器打开 `index.html`，无需安装和构建。
+## 复制给 AI
 
-[![刷新反馈演示，点击刷新更换色卡和整幅风景的配色](patterns/feedback/refresh/preview.png)](https://yutaoshao.github.io/design-patterns/)
+把最后一行换成你的需求。使用本地副本时，也可以直接让助手读取仓库根目录的 `llms.txt`。
 
-## 作品目录
+```text
+请读取 https://yutaoshao.github.io/design-patterns/llms.txt
+用我的描述查找相关模式，打开匹配的 Markdown 规范，检查适用和不适用的情况。
+先用日常语言说明准备采用的交互。遵循我项目里的组件、样式和操作约定。
+按各自的验收清单验证，告诉我如何体验、哪些已经通过、哪些还没有验证。
 
-| 分类 | 交互 | 实现 |
-| --- | --- | --- |
-| 操作反馈 | [刷新反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/) | [使用说明和源码](patterns/feedback/refresh/) |
-| 导航与进度 | [进度折叠](patterns/navigation/progress-disclosure/index.html) | [使用说明和源码](patterns/navigation/progress-disclosure/) |
-| 表单与输入 | [表单分组](patterns/forms/field-group/index.html) | [使用说明和源码](patterns/forms/field-group/) |
-| 操作反馈 | [提交反馈](patterns/feedback/submit-feedback/index.html) | [使用说明和源码](patterns/feedback/submit-feedback/) |
-| 表单与输入 | [输入显隐与清空](patterns/forms/input-visibility/index.html) | [使用说明和源码](patterns/forms/input-visibility/) |
-| 数据展示 | [宽表横滚](patterns/data/wide-table/index.html) | [使用说明和源码](patterns/data/wide-table/) |
-| 弹窗与浮层 | [弹窗缩放过渡](patterns/dialogs/zoom/index.html) | [使用说明和源码](patterns/dialogs/zoom/) |
-| 弹窗与浮层 | [遮罩点击关闭](patterns/dialogs/backdrop/index.html) | [使用说明和源码](patterns/dialogs/backdrop/) |
-| 画布与图形 | [画布缩放与平移](patterns/canvas/pan-zoom/index.html) | [使用说明和源码](patterns/canvas/pan-zoom/) |
+我的需求是点按钮后弹出一张图，可以放大拖动，点灰色区域就关掉。
+```
 
-## 如何收录
+这个例子可以组合「弹窗缩放过渡」「画布缩放与平移」「遮罩点击关闭」。例如，拖动图片时在窗外松手，图片应保持打开。若助手无法联网，可直接附上[完整规范](llms-full.txt)。
 
-1. 在 `patterns/<分类>/<名称>/` 新建独立目录。目录名用英文小写，多词用短横线连接。共用的站点样式、脚本和图标放在 `assets/`。
-2. 用 `index.html` 展示操作和规范。可复用的逻辑单独存放，演示数据与接线放在 `demo.js`，示例样式放在 `demo.css`。补充 `preview.png` 和简短的接入说明。
-3. 在 [作品索引](assets/catalog.js) 的数组中登记路径、名称、分类和检索词，同步更新上表。根目录首页直接打开首件作品。
-4. 使用原创或有明确再分发授权的素材、虚构场景与数据。确认离线可运行，在 1366 和 1920 像素宽度下验证操作、失败恢复、键盘、主题、搜索和减少动态效果。
+[在线索引](https://yutaoshao.github.io/design-patterns/llms.txt) · [完整规范](https://yutaoshao.github.io/design-patterns/llms-full.txt) · [Agent 接入指南](docs/integration.md)
 
-## 许可
+## 按需求找示例
 
-[MIT](LICENSE)
+点击名称在线体验。下载后直接打开根目录的 `index.html`，从「作品目录」搜索。浏览示例无需联网或安装依赖。
+
+<!-- patterns:start -->
+
+| 分类 | 演示 | 我想要的效果 | 本地文档 |
+| --- | --- | --- | --- |
+| 画布与图形 | [画布缩放与平移](https://yutaoshao.github.io/design-patterns/patterns/canvas/pan-zoom/) | 我想滚轮放大路线图，再拖到其他地方看细节，最后能一键恢复全图。 | [规范与源码](patterns/canvas/pan-zoom/README.md) |
+| 数据展示 | [宽表横滚](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/) | 表格太宽了，我想左右翻看数据，还能一直看见每一行的名字。 | [规范与源码](patterns/data/wide-table/README.md) |
+| 弹窗与浮层 | [遮罩点击关闭](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/) | 我想点窗口外面的灰色区域就退出，但拖图片时手滑到外面也别关掉。 | [规范与源码](patterns/dialogs/backdrop/README.md) |
+| 弹窗与浮层 | [弹窗缩放过渡](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/) | 我点查看时，希望窗口像从按钮里打开，关掉时再收回去。 | [规范与源码](patterns/dialogs/zoom/README.md) |
+| 操作反馈 | [刷新反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/) | 我点刷新后，想看到按钮转圈，知道更新真的完成了，失败也能再试一次。 | [规范与源码](patterns/feedback/refresh/README.md) |
+| 操作反馈 | [提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/) | 我点保存以后，想知道系统正在处理还是已经保存，出错时也不用重填。 | [规范与源码](patterns/feedback/submit-feedback/README.md) |
+| 表单与输入 | [表单分组](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/) | 我关闭一个设置时，想让下面的选项一起停用，重新打开还能接着填写。 | [规范与源码](patterns/forms/field-group/README.md) |
+| 表单与输入 | [输入显隐与清空](https://yutaoshao.github.io/design-patterns/patterns/forms/input-visibility/) | 我想临时看一下输的短码，输错时可以一键清空后直接重输。 | [规范与源码](patterns/forms/input-visibility/README.md) |
+| 导航与进度 | [进度折叠](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/) | 我想一眼知道现在做到哪一步，有需要时再展开看完整流程。 | [规范与源码](patterns/navigation/progress-disclosure/README.md) |
+<!-- patterns:end -->
+
+## 维护与收录
+
+使用 Python 3.9+ 标准库和 Git。首次克隆后，在本仓库执行一次以下命令。如果已有 Git 钩子，请将 `.githooks/pre-commit` 的调用合并到现有流程，保留原有钩子。
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+1. 参考 [刷新反馈](patterns/feedback/refresh/README.md)，在 `patterns/<分类>/<名称>/` 新建目录。用小写英文和短横线命名。编写 README、独立实现、演示页面与脚本，提供预览图。只使用虚构数据和允许公开的素材。
+2. 以条目的 README 为规范正文。保留示例的标题、单行引用、四个元数据字段和七个章节。ID 对应目录。交互规范逐行使用 `- **短标签** 纯文本规则`。相关资源使用相对路径的 Markdown 链接，包含页面、实现、预览图和关联模式。
+3. 复用已有页面结构，保留 `#spec` 内的 `<dl>`。运行 `python3 scripts/generate.py` 预览生成结果，检查目录搜索、键盘、深浅主题、减少动态效果及 1366 和 1920 像素下的行为。
+4. 暂存条目的完整文件。启用钩子后，提交会从暂存区自动更新两份 AI 文档、本站目录、上表和对应页面的交互规范。生成区域不要手改。存在冲突的未暂存编辑时会停止提交。
+5. 使用 `python3 scripts/generate.py --check` 检查一致性，用 `python3 scripts/test_generation.py` 在临时仓库验证真实提交。GitHub Actions 在推送和拉取请求时复查，不代写提交。网页编辑或未安装钩子的环境需要先运行生成命令并提交产物。
+
+[产品定位](docs/PRODUCT.md) · [展示约定](docs/DESIGN.md) · [MIT 许可证](LICENSE)

@@ -13,6 +13,7 @@
   <script defer src="../../../assets/site.js"></script>
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
+  <link rel="alternate" type="text/markdown" href="README.md">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -89,10 +90,10 @@
       <div id="spec">
         <h2>输入显隐与清空</h2>
         <dl>
-          <dt>适用场景</dt><dd>短码等敏感文本需要默认隐藏，同时允许主动核对或重新输入。</dd>
-          <dt>显隐</dt><dd>在同一个输入框里切换类型。按钮文案随状态变为「显示」或「隐藏」，实值保持不变。</dd>
-          <dt>清空</dt><dd>有内容时允许清空。操作完成后恢复隐藏状态，把焦点交回输入，便于直接输入新值。</dd>
-          <dt>验证</dt><dd>使用 Tab 和空格体验两个操作。短码为空时「清空」不会执行，重置后恢复演示短码。</dd>
+          <dt>初始</dt><dd>默认遮盖内容，提供名称明确的显示与清空操作。</dd>
+          <dt>显隐</dt><dd>在同一个输入框内切换显示状态，按钮文案同步变为「显示」或「隐藏」，输入值保持不变。</dd>
+          <dt>清空</dt><dd>仅在有值时执行，清空后恢复遮盖、播报结果并把焦点放回输入框。</dd>
+          <dt>空值</dt><dd>输入为空时清空操作不可用，重新输入内容后恢复。</dd>
         </dl>
       </div>
       <div id="source" hidden>

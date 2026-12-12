@@ -13,6 +13,7 @@
   <script defer src="../../../assets/site.js"></script>
   <script defer src="../../../assets/catalog.js"></script>
   <script defer src="demo.js"></script>
+  <link rel="alternate" type="text/markdown" href="README.md">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -90,10 +91,11 @@
       <div id="spec">
         <h2>进度折叠</h2>
         <dl>
-          <dt>适用场景</dt><dd>多步骤任务需要快速确认当前环节，同时允许查阅完整进度。</dd>
-          <dt>收起和展开</dt><dd>固定位置展示当前步骤。展开时依次列出已完成、进行中和待开始的步骤。收起时当前进度始终可见。</dd>
-          <dt>单步骤和完成</dt><dd>只有一步时直接平铺。完成最后一步后显示完成状态，并保留已完成的列表供查看。</dd>
-          <dt>键盘</dt><dd>使用标准按钮，支持 Tab、Enter 和空格。用 aria-expanded 传递展开状态，用 aria-current 标识当前步骤。</dd>
+          <dt>摘要</dt><dd>始终显示当前步骤及整体进度，推进后更新摘要，收起列表也能看到。</dd>
+          <dt>展开</dt><dd>展开时按原有顺序显示已完成、进行中和待开始的步骤。</dd>
+          <dt>单步骤</dt><dd>只有一步时直接平铺当前状态，省去折叠入口。</dd>
+          <dt>完成</dt><dd>结束后显示完成状态，保留已完成的列表供查阅。</dd>
+          <dt>键盘</dt><dd>折叠按钮可用 Tab 聚焦，并用 Enter 或空格切换，向辅助技术传达展开和当前步骤状态。</dd>
         </dl>
       </div>
       <div id="source" hidden>
