@@ -11,6 +11,11 @@
 | 分类 | 交互 | 实现 |
 | --- | --- | --- |
 | 操作反馈 | [刷新反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/) | [使用说明和源码](patterns/feedback/refresh/) |
+| 导航与进度 | [进度折叠](patterns/navigation/progress-disclosure/index.html) | [使用说明和源码](patterns/navigation/progress-disclosure/) |
+| 表单与输入 | [表单分组](patterns/forms/field-group/index.html) | [使用说明和源码](patterns/forms/field-group/) |
+| 操作反馈 | [提交反馈](patterns/feedback/submit-feedback/index.html) | [使用说明和源码](patterns/feedback/submit-feedback/) |
+| 表单与输入 | [输入显隐与清空](patterns/forms/input-visibility/index.html) | [使用说明和源码](patterns/forms/input-visibility/) |
+| 数据展示 | [宽表横滚](patterns/data/wide-table/index.html) | [使用说明和源码](patterns/data/wide-table/) |
 
 ## 如何收录
 

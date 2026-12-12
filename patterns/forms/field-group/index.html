@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="暂时关掉环境声，再打开。轨道名称和备注都能接着用。">
+  <title>表单分组 · 交互图鉴</title>
+  <link rel="icon" href="../../../assets/mark.svg">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/patterns.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="group.js"></script>
+  <script defer src="../../../assets/site.js"></script>
+  <script defer src="../../../assets/catalog.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6m0 4h-6v6m-4 0v-6H4"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="../../../index.html"><img src="../../../assets/mark.svg" width="36" height="36" alt="">交互图鉴</a>
+    <nav aria-label="主导航">
+      <button data-open="catalog"><svg aria-hidden="true"><use href="#grid"/></svg>作品目录</button>
+      <button data-open="about">关于图鉴</button>
+      <span class="divider"></span>
+      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>表单分组 <span lang="en">Field group</span></h1>
+        <p>暂时关掉环境声，再打开。轨道名称和备注都能接着用。</p>
+      </div>
+      <button class="outline" id="copy-spec"><svg aria-hidden="true"><use href="#copy"/></svg>复制规范</button>
+    </div>
+    <section id="demo" class="pattern-board" aria-label="表单分组演示">
+      <div class="artboard">
+        <div class="pattern-stage">
+          <div class="scene-copy">
+            <svg viewBox="0 0 212 96" class="scene-illustration" aria-hidden="true">
+              <path d="M2 49h207" opacity=".32"/>
+              <path d="M7 44v10m8-18v26m8-23v20m8-31v42m8-51v60m8-44v28m8-34v40m8-27v14m8-10v6m8-15v24m8-34v44m8-59v74m8-66v58m8-50v42m8-34v26m8-20v14m8-18v22m8-16v10m8-19v28m8-39v50m8-44v38m8-34v30m8-23v16m8-14v12m8-9v6" stroke-width="4"/>
+              <path d="M75 8h29m-14-4v86m-15 0h29" opacity=".52"/>
+            </svg>
+            <div class="scene-name">声景工作室</div>
+            <h2 class="scene-title">混音轨道</h2>
+            <p>停用时保留草稿，保存时只采用启用的音轨。</p>
+          </div>
+          <form class="pattern-card" aria-label="混音设置">
+          <h3>森林清晨</h3>
+          <label class="mix-option"><input type="checkbox" name="sound" checked>启用环境声</label>
+          <fieldset class="mix-group">
+            <legend>环境声音轨</legend>
+            <label for="source-name">轨道名称（必填）</label>
+            <input id="source-name" name="source" value="树冠风声" maxlength="30" required>
+            <label for="source-note" style="margin-top:8px">备注</label>
+            <input id="source-note" name="note" value="保留开头的两声鸟鸣" maxlength="60">
+          </fieldset>
+          <div class="mix-footer"><button class="primary" type="submit">保存设置</button><output role="status"></output></div>
+        </form>
+        </div>
+        <button type="button" id="expand-demo" title="展开演示" aria-label="展开演示"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="pattern-controls">
+        <strong><svg aria-hidden="true"><use href="#adjust"/></svg>演示设置</strong>
+
+        <button type="button" id="reset"><svg aria-hidden="true"><use href="#reset-icon"/></svg>重置</button>
+      </div>
+      <div class="toast" role="status" aria-atomic="true"><svg aria-hidden="true"><use href="#tick"/></svg><span></span></div>
+    </section>
+    <section class="notes" aria-label="模式详情">
+      <div class="tabs">
+        <button aria-pressed="true" aria-controls="spec">交互规范</button>
+        <button aria-pressed="false" aria-controls="source">参考代码</button>
+      </div>
+      <div id="spec">
+        <h2>表单分组</h2>
+        <dl>
+          <dt>适用场景</dt><dd>多个字段共同受一个配置选项控制，并具有明确的业务关系。</dd>
+          <dt>成组启用</dt><dd>关闭时禁用该组字段并暂停校验。这些字段不参与提交，但原值保留在表单中。重新启用后还原字段和必填检查。</dd>
+          <dt>焦点</dt><dd>开关放在受控区域外。若焦点在将被禁用的组内，移回开关。</dd>
+          <dt>验证</dt><dd>清空轨道名称再保存。开启环境声时会提示必填，关闭后可以保存静音设置。</dd>
+        </dl>
+      </div>
+      <div id="source" hidden>
+        <div class="source-head"><h2>原生 JavaScript</h2><button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button></div>
+        <p>传入开关、带说明标题的字段组，以及开启后需要校验的输入。程序更新开关后可调用返回的 sync 同步。</p>
+        <pre tabindex="0"><code></code></pre>
+        <p><a href="group.js">逻辑源码</a> · <a href="demo.js">演示源码</a> · <a href="demo.css">示例样式</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>交互图鉴</span><a href="../../../LICENSE">MIT License</a></footer>
+
+  <dialog id="viewer" aria-label="展开的表单分组演示"></dialog>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">作品目录</h2>
+    <button class="close" aria-label="关闭目录"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <input type="search" aria-label="搜索作品" placeholder="搜索名称、分类或关键词" autofocus>
+    <p hidden>没有匹配的作品，试试其他关键词。</p>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于交互图鉴</h2>
+    <button class="close" aria-label="关闭介绍"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <p>这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。</p>
+    <p>示例使用虚构内容，可离线操作。</p>
+    <a href="../../../LICENSE">MIT License</a>
+  </dialog>
+  <noscript>请开启 JavaScript 后体验交互演示。</noscript>
+</body>
+</html>

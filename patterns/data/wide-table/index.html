@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="向右翻看所有场次。片名固定在左侧，方便对照放映信息。">
+  <title>宽表横滚 · 交互图鉴</title>
+  <link rel="icon" href="../../../assets/mark.svg">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/patterns.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="scroll.js"></script>
+  <script defer src="../../../assets/site.js"></script>
+  <script defer src="../../../assets/catalog.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6m0 4h-6v6m-4 0v-6H4"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="../../../index.html"><img src="../../../assets/mark.svg" width="36" height="36" alt="">交互图鉴</a>
+    <nav aria-label="主导航">
+      <button data-open="catalog"><svg aria-hidden="true"><use href="#grid"/></svg>作品目录</button>
+      <button data-open="about">关于图鉴</button>
+      <span class="divider"></span>
+      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>宽表横滚 <span lang="en">Wide table scrolling</span></h1>
+        <p>向右翻看所有场次。片名固定在左侧，方便对照放映信息。</p>
+      </div>
+      <button class="outline" id="copy-spec"><svg aria-hidden="true"><use href="#copy"/></svg>复制规范</button>
+    </div>
+    <section id="demo" class="pattern-board" aria-label="宽表横滚演示">
+      <div class="artboard">
+        <div class="pattern-stage">
+          <div class="scene-copy">
+            <svg viewBox="0 0 212 96" class="scene-illustration" aria-hidden="true">
+              <g transform="rotate(-5,103,47)">
+              <rect x="5" y="15" width="199" height="65" rx="4"/><path d="M12 22h186M12 73h186" stroke-dasharray="3 7" stroke-width="4"/>
+              <path d="M13 29h54v37H13zM77 29h54v37H77zM141 29h54v37h-54z"/>
+              <path d="m97 38 17 10-17 10z" fill="currentColor"/>
+              <path d="M14 58q13-10 26-1t26-1m76 0 19-15 12 10 6-5 15 12"/>
+              <circle cx="44" cy="43" r="5"/></g>
+            </svg>
+            <div class="scene-name">露台影厅</div>
+            <h2 class="scene-title">周末排片</h2>
+            <p>缩窄卡片，滚到「雨天备选」。</p>
+          </div>
+          <article class="pattern-card movie-card">
+          <div class="movie-head">
+            <h3 id="movie-title">露台放映计划</h3>
+            <div class="movie-arrows">
+              <button type="button" class="outline" id="back" aria-controls="movie-times">← 向左</button>
+              <button type="button" class="outline" id="forward" aria-controls="movie-times">向右 →</button>
+            </div>
+          </div>
+          <div id="movie-times" role="region" aria-labelledby="movie-title" aria-describedby="scroll-hint" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">片名</th><th scope="col">日期</th><th scope="col">开场时间</th><th scope="col">时长</th><th scope="col">位置</th><th scope="col">放映语言</th><th scope="col">雨天备选</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">海鸥的来信</th><td>周五</td><td>19:00</td><td>82 分钟</td><td>北露台</td><td>普通话</td><td>室内放映厅</td></tr>
+                <tr><th scope="row">邮车慢行</th><td>周六</td><td>18:40</td><td>96 分钟</td><td>东空地</td><td>无对白</td><td>顺延至周日</td></tr>
+                <tr><th scope="row">长夜电台</th><td>周日</td><td>20:10</td><td>104 分钟</td><td>北露台</td><td>普通话</td><td>室内放映厅</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="scroll-hint">聚焦表格后可用方向键滚动，Home / End 跳转两端。</p>
+        </article>
+        </div>
+        <button type="button" id="expand-demo" title="展开演示" aria-label="展开演示"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="pattern-controls">
+        <strong><svg aria-hidden="true"><use href="#adjust"/></svg>演示设置</strong>
+        <label>容器宽度 <select id="window-width"><option value="normal">常规</option><option value="narrow">窄容器</option></select></label>
+        <button type="button" id="reset"><svg aria-hidden="true"><use href="#reset-icon"/></svg>重置</button>
+      </div>
+      <div class="toast" role="status" aria-atomic="true"><svg aria-hidden="true"><use href="#tick"/></svg><span></span></div>
+    </section>
+    <section class="notes" aria-label="模式详情">
+      <div class="tabs">
+        <button aria-pressed="true" aria-controls="spec">交互规范</button>
+        <button aria-pressed="false" aria-controls="source">参考代码</button>
+      </div>
+      <div id="spec">
+        <h2>宽表横滚</h2>
+        <dl>
+          <dt>适用场景</dt><dd>表格包含多列，且需要横向滚动时保留每一行的识别字段。</dd>
+          <dt>滚动范围</dt><dd>只让表格区域横向滚动。固定首列并给它实色背景，避免下方文字叠在一起。</dd>
+          <dt>方向提示</dt><dd>用左右按钮标明还能滚动的方向。到达边界后该方向不可用，同时保留键盘焦点。</dd>
+          <dt>验证</dt><dd>切换到窄容器，滚动到最后一列确认内容完整。聚焦表格区域，用方向键及 Home、End 再操作一遍。</dd>
+        </dl>
+      </div>
+      <div id="source" hidden>
+        <div class="source-head"><h2>原生 JavaScript</h2><button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button></div>
+        <p>传入可聚焦的滚动容器和左右按钮。用 CSS 固定首列，确保表格滚动由区域自身承载。</p>
+        <pre tabindex="0"><code></code></pre>
+        <p><a href="scroll.js">逻辑源码</a> · <a href="demo.js">演示源码</a> · <a href="demo.css">示例样式</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>交互图鉴</span><a href="../../../LICENSE">MIT License</a></footer>
+
+  <dialog id="viewer" aria-label="展开的宽表横滚演示"></dialog>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">作品目录</h2>
+    <button class="close" aria-label="关闭目录"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <input type="search" aria-label="搜索作品" placeholder="搜索名称、分类或关键词" autofocus>
+    <p hidden>没有匹配的作品，试试其他关键词。</p>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于交互图鉴</h2>
+    <button class="close" aria-label="关闭介绍"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <p>这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。</p>
+    <p>示例使用虚构内容，可离线操作。</p>
+    <a href="../../../LICENSE">MIT License</a>
+  </dialog>
+  <noscript>请开启 JavaScript 后体验交互演示。</noscript>
+</body>
+</html>

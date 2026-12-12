@@ -5,6 +5,36 @@ const patterns = [
     category: '操作反馈',
     keywords: '加载 轻提示 loading refresh toast message',
   },
+  {
+    path: 'navigation/progress-disclosure',
+    title: '进度折叠',
+    category: '导航与进度',
+    keywords: '步骤 折叠 当前 进度 progress disclosure',
+  },
+  {
+    path: 'forms/field-group',
+    title: '表单分组',
+    category: '表单与输入',
+    keywords: '表单 分组 禁用 校验 开关 fieldset field group',
+  },
+  {
+    path: 'feedback/submit-feedback',
+    title: '提交反馈',
+    category: '操作反馈',
+    keywords: '提交 保存 等待 重试 成功 失败 submit success pending',
+  },
+  {
+    path: 'forms/input-visibility',
+    title: '输入显隐与清空',
+    category: '表单与输入',
+    keywords: '输入 密码 显隐 清空 短码 password reveal clear',
+  },
+  {
+    path: 'data/wide-table',
+    title: '宽表横滚',
+    category: '数据展示',
+    keywords: '表格 横滚 固定列 末列 table scroll sticky',
+  },
 ]
 
 const catalog = document.querySelector('#catalog')

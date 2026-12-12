@@ -1,0 +1,118 @@
+.pattern-board {
+  --scene-ink: #2c2341;
+  --scene-muted: #574861;
+  --scene-accent: #57459a;
+  --scene-base: #e9e5f6;
+  --scene-light: #f2eef9;
+  --scene-line: #dfd9eb;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: clip;
+}
+.pattern-board .artboard {
+  align-content: center;
+  height: auto;
+  min-height: clamp(400px, 50vh, 550px);
+  padding: 48px 7%;
+  color: var(--scene-ink);
+  background: var(--scene-base);
+  background-image: radial-gradient(ellipse at 88% 12%, var(--scene-light), transparent 65%);
+}
+.pattern-stage {
+  width: min(950px, 100%);
+  display: grid;
+  grid-template-columns: minmax(185px, .72fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 94px);
+  align-items: center;
+}
+.scene-name {
+  color: var(--scene-muted);
+  font-weight: 620;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.scene-title {
+  font-size: clamp(26px, 3.4vw, 52px);
+  line-height: 1.16;
+  max-width: 10em;
+}
+.scene-copy p { color: var(--scene-muted); max-width: 23em; font-size: 14px; }
+.pattern-card {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--scene-line);
+  border-radius: 14px;
+  background: #fffefa;
+  padding: 22px;
+  box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--scene-ink) 52%, transparent);
+}
+.pattern-card :is(h3, h4) { margin: 0; line-height: 1.35 }
+.pattern-card p { color: var(--scene-muted); font-size: 13px }
+.pattern-card input:not([type=checkbox]) {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  color: var(--scene-ink);
+  background: #fffefa;
+  border: 1px solid var(--scene-line);
+  border-radius: 8px;
+  font: inherit;
+}
+.pattern-card input[type=checkbox] { accent-color: var(--scene-accent) }
+.pattern-card :focus-visible, .pattern-board .artboard :focus-visible { outline-color: var(--scene-accent) }
+.pattern-card .primary { background: var(--scene-accent); color: #fff; padding-inline: 16px }
+.pattern-card .primary:hover:not(:disabled, [aria-disabled=true]) {
+  background: color-mix(in srgb, var(--scene-accent) 88%, #080712);
+}
+.pattern-card button:not(.primary):hover:not(:disabled,[aria-disabled=true]) { background: var(--scene-light) }
+.pattern-card label { font-size: 13px; font-weight: 600 }
+.pattern-controls {
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--panel);
+  font-size: 14px;
+  color: var(--ink);
+}
+.pattern-controls label { display: inline-flex; gap: 6px; align-items: center }
+.pattern-controls input, .pattern-controls select { font: inherit }
+.pattern-controls button { margin-inline-start: auto }
+#viewer .pattern-board .artboard { overflow: auto }
+#viewer .pattern-board { border: 0 }
+#viewer .pattern-controls { flex: none }
+@media (max-width: 850px) {
+  .pattern-board .artboard { padding: 52px 5% 24px }
+  .pattern-stage { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  .scene-title { max-width: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pattern-board *, .pattern-board *::before { scroll-behavior: auto!important; animation: none!important; transition: none!important }
+}
+
+/* The illustrated sample keeps its own palette in either site theme. */
+.pattern-board .artboard { color-scheme:light; --panel:#fffefa; --line:var(--scene-line); --soft:var(--scene-light); }
+.scene-illustration {
+  width:min(212px,90%);
+  display:block;
+  color:var(--scene-accent);
+  margin-block-end:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.pattern-controls select {
+  margin-left:4px;
+  padding:5px 9px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--ink);
+}
+.pattern-controls strong { font-size:14px; }
+.pattern-card .outline { border-color:color-mix(in srgb,var(--scene-accent) 40%,var(--scene-line)); }
+@media (max-width:850px) { .scene-illustration { display:none } }

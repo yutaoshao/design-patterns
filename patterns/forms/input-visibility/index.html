@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="切换短码的显示状态，或清空后直接开始输入。">
+  <title>输入显隐与清空 · 交互图鉴</title>
+  <link rel="icon" href="../../../assets/mark.svg">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/patterns.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="input.js"></script>
+  <script defer src="../../../assets/site.js"></script>
+  <script defer src="../../../assets/catalog.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6m0 4h-6v6m-4 0v-6H4"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="../../../index.html"><img src="../../../assets/mark.svg" width="36" height="36" alt="">交互图鉴</a>
+    <nav aria-label="主导航">
+      <button data-open="catalog"><svg aria-hidden="true"><use href="#grid"/></svg>作品目录</button>
+      <button data-open="about">关于图鉴</button>
+      <span class="divider"></span>
+      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>输入显隐与清空 <span lang="en">Reveal and clear</span></h1>
+        <p>切换短码的显示状态，或清空后直接开始输入。</p>
+      </div>
+      <button class="outline" id="copy-spec"><svg aria-hidden="true"><use href="#copy"/></svg>复制规范</button>
+    </div>
+    <section id="demo" class="pattern-board" aria-label="输入显隐与清空演示">
+      <div class="artboard">
+        <div class="pattern-stage">
+          <div class="scene-copy">
+            <svg viewBox="0 0 212 96" class="scene-illustration" aria-hidden="true">
+              <rect x="11" y="25" width="160" height="63" rx="10"/>
+              <path d="M113 24 165 4M27 39h79v14H27zM37 48v4m10-8v8m10-4v4m10-8v8m10-4v4m10-8v8m10-4v4M27 66h79M27 75h79"/>
+              <circle cx="139" cy="57" r="18"/><circle cx="139" cy="57" r="13" fill="currentColor" fill-opacity=".14"/>
+              <path d="m139 57 8-9M181 38q12 14 0 28m9-37q20 23 0 46"/>
+            </svg>
+            <div class="scene-name">声音展播</div>
+            <h2 class="scene-title">试听房短码</h2>
+            <p>演示短码预先填好。短码为空时，清空操作不可用。</p>
+          </div>
+          <article class="pattern-card radio-card" aria-label="试听短码演示">
+          <h3>雨后电台试音间</h3>
+          <label for="short-code">试听短码</label>
+          <input type="password" id="short-code" value="WIND48" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="code-hint">
+          <div class="code-controls">
+            <button type="button" id="visibility" aria-controls="short-code">显示</button>
+            <button type="button" id="clear" aria-controls="short-code">清空</button>
+          </div>
+          <p id="code-hint">虚构短码，可编辑体验。输入仅保留于当前页面。</p>
+          <output id="code-status" role="status"></output>
+        </article>
+        </div>
+        <button type="button" id="expand-demo" title="展开演示" aria-label="展开演示"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="pattern-controls">
+        <strong><svg aria-hidden="true"><use href="#adjust"/></svg>演示设置</strong>
+
+        <button type="button" id="reset"><svg aria-hidden="true"><use href="#reset-icon"/></svg>重置</button>
+      </div>
+      <div class="toast" role="status" aria-atomic="true"><svg aria-hidden="true"><use href="#tick"/></svg><span></span></div>
+    </section>
+    <section class="notes" aria-label="模式详情">
+      <div class="tabs">
+        <button aria-pressed="true" aria-controls="spec">交互规范</button>
+        <button aria-pressed="false" aria-controls="source">参考代码</button>
+      </div>
+      <div id="spec">
+        <h2>输入显隐与清空</h2>
+        <dl>
+          <dt>适用场景</dt><dd>短码等敏感文本需要默认隐藏，同时允许主动核对或重新输入。</dd>
+          <dt>显隐</dt><dd>在同一个输入框里切换类型。按钮文案随状态变为「显示」或「隐藏」，实值保持不变。</dd>
+          <dt>清空</dt><dd>有内容时允许清空。操作完成后恢复隐藏状态，把焦点交回输入，便于直接输入新值。</dd>
+          <dt>验证</dt><dd>使用 Tab 和空格体验两个操作。短码为空时「清空」不会执行，重置后恢复演示短码。</dd>
+        </dl>
+      </div>
+      <div id="source" hidden>
+        <div class="source-head"><h2>原生 JavaScript</h2><button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button></div>
+        <p>传入同一输入框的显隐按钮、清空按钮和状态区。程序主动写入短码后，可调用返回的 refresh 更新按钮。</p>
+        <pre tabindex="0"><code></code></pre>
+        <p><a href="input.js">逻辑源码</a> · <a href="demo.js">演示源码</a> · <a href="demo.css">示例样式</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>交互图鉴</span><a href="../../../LICENSE">MIT License</a></footer>
+
+  <dialog id="viewer" aria-label="展开的输入显隐与清空演示"></dialog>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">作品目录</h2>
+    <button class="close" aria-label="关闭目录"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <input type="search" aria-label="搜索作品" placeholder="搜索名称、分类或关键词" autofocus>
+    <p hidden>没有匹配的作品，试试其他关键词。</p>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于交互图鉴</h2>
+    <button class="close" aria-label="关闭介绍"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <p>这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。</p>
+    <p>示例使用虚构内容，可离线操作。</p>
+    <a href="../../../LICENSE">MIT License</a>
+  </dialog>
+  <noscript>请开启 JavaScript 后体验交互演示。</noscript>
+</body>
+</html>

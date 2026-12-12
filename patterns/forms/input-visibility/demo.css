@@ -1,0 +1,15 @@
+.pattern-board {
+  --scene-base:#dcebea;
+  --scene-light:#e9fbf2;
+  --scene-ink:#1b3d3d;
+  --scene-accent:#265c5b;
+  --scene-muted:#3e5c5c;
+  --scene-line:#d6e5e3;
+}
+.radio-card label { display:block; margin:14px 0 4px; }
+.code-controls { display:flex; flex-wrap:wrap; gap:4px; margin:7px -8px 0; }
+.code-controls button { min-width:56px; }
+.code-controls button[aria-disabled=true] { opacity:.55; cursor:default; }
+.radio-card p { margin:5px 0 0; }
+#short-code { font-family:ui-monospace, monospace; letter-spacing:.15em; }
+#code-status { display:block; min-height:1.6em; margin-top:7px; font-size:13px; color:var(--scene-accent); }

@@ -1,0 +1,17 @@
+.pattern-board {
+  --scene-base:#e2ebdf;
+  --scene-light:#f4f5df;
+  --scene-accent:#376044;
+  --scene-line:#d9e2d6;
+  --scene-ink:#213d2d;
+  --scene-muted:#42594c;
+}
+.mix-option { display:flex; align-items:center; gap:7px; margin:10px 0 13px; }
+.mix-group { min-width:0; margin:0 0 15px; border:1px solid var(--scene-line); border-radius:8px; padding:10px 12px 12px; }
+.mix-group legend { float:left; width:100%; padding:0 0 10px; font-size:15px; font-weight:650; }
+.mix-group label { clear:both; display:grid; gap:4px; margin-bottom:8px; }
+.mix-group:disabled { background:#ecf0eb; color:#42594c }
+.mix-footer { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.mix-footer output { color:var(--scene-accent); font-size:13px; }
+.mix-group input:disabled { opacity:.72; }
+.mix-option input { width:17px; height:17px; margin:0; }

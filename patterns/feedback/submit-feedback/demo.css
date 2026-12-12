@@ -1,0 +1,21 @@
+.pattern-board {
+  --scene-base:#f4dfcf;
+  --scene-light:#fff1db;
+  --scene-ink:#472d1d;
+  --scene-accent:#8e3d2d;
+  --scene-muted:#644d3c;
+  --scene-line:#eadbd1;
+}
+.postcard-title { display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:12px; }
+.postcard-title span { font-size:12px; color:var(--scene-muted); }
+.postcard-message { display:grid; gap:5px; }
+.postcard-message textarea {
+  width:100%; min-height:96px; resize:vertical; padding:10px;
+  color:var(--scene-ink); border-radius:8px; border:1px solid var(--scene-line); background:#fffefa; font:inherit;
+}
+.postcard-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:15px; }
+.postcard-actions .primary { min-width:128px }
+.postcard-actions .primary[aria-disabled=true] { opacity:.72; cursor:default; }
+#submit-status { color:var(--scene-muted); font-size:13px; }
+#submit-hint[data-state=success] #submit-status { color:#256244 }
+#submit-hint[data-state=error] #submit-status { color:#9c3328 }
