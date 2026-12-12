@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="交互图鉴，一本可以亲手试的交互设计作品集。用一组变换的配色体验手动刷新、加载和结果提示。">
+  <title>刷新反馈 · 交互图鉴</title>
+  <link rel="icon" href="../../../assets/mark.svg">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="refresh.js"></script>
+  <script defer src="../../../assets/site.js"></script>
+  <script defer src="../../../assets/catalog.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6m0 4h-6v6m-4 0v-6H4"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="../../../index.html"><img src="../../../assets/mark.svg" width="36" height="36" alt="">交互图鉴</a>
+    <nav aria-label="主导航">
+      <button data-open="catalog"><svg aria-hidden="true"><use href="#grid"/></svg>作品目录</button>
+      <button data-open="about">关于图鉴</button>
+      <span class="divider"></span>
+      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="wrap" id="refresh">
+    <div class="intro">
+      <div>
+        <h1>刷新反馈 <span lang="en">Refresh feedback</span></h1>
+        <p>点击「刷新」换一组配色，体验从请求发出到结果返回的过程。</p>
+      </div>
+      <button class="outline" id="copy-spec"><svg aria-hidden="true"><use href="#copy"/></svg>复制规范</button>
+    </div>
+
+    <section id="demo" aria-label="刷新反馈演示">
+      <div class="artboard">
+        <svg class="landscape" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--c3)"/><stop offset=".85" stop-color="var(--c4)"/></linearGradient>
+            <linearGradient id="sea" x2=".15" y2="1"><stop stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c1)"/></linearGradient>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h1200v480H0z"/>
+          <path fill="var(--c4)" opacity=".58" d="M0 190Q188 130 430 208T930 143Q1040 78 1200 87V480H0Z"/>
+        </svg>
+        <div class="orb"></div>
+        <svg class="landscape" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="var(--c3)" d="M0 240C230 315 352 170 582 230S930 288 1040 214Q1128 154 1200 156V480H0Z"/>
+          <path fill="var(--c2)" opacity=".55" d="M0 308C220 157 346 336 630 333S1053 189 1200 274V480H0Z"/>
+          <path fill="var(--c2)" d="M0 252C190 256 190 410 523 358S834 293 1070 345Q1142 360 1200 350V480H0Z"/>
+          <path fill="url(#sea)" d="M0 403C258 418 326 226 575 300S927 392 1044 319Q1120 271 1200 277V480H0Z"/>
+          <path fill="var(--c1)" d="M0 339C160 320 221 485 511 423S781 454 921 446S1109 389 1200 383V480H0Z"/>
+        </svg>
+        <article class="palette" aria-label="配色卡">
+          <div class="card-head">
+            <h2 id="palette-name"></h2>
+            <button type="button" class="outline" id="refresh-button" aria-label="刷新配色">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 1 0-.7 6M20 4v6h-6"/></svg>刷新
+            </button>
+          </div>
+          <ul id="swatches" aria-label="色值"></ul>
+        </article>
+        <button id="expand-demo" title="展开演示" aria-label="展开演示"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <form class="controls">
+        <strong><svg aria-hidden="true"><use href="#adjust"/></svg>演示设置</strong>
+        <fieldset>
+          <legend>响应时间</legend>
+          <div class="timing">
+            <label><input type="radio" name="delay" value="500">0.5 秒</label>
+            <label><input type="radio" name="delay" value="1000" checked>1 秒</label>
+            <label><input type="radio" name="delay" value="3000">3 秒</label>
+          </div>
+        </fieldset>
+        <label class="switch"><input type="checkbox" name="failure" role="switch">模拟失败</label>
+        <button type="reset"><svg aria-hidden="true"><use href="#reset"/></svg>重置</button>
+      </form>
+      <div class="toast" role="status" aria-atomic="true"><svg aria-hidden="true"><use href="#tick"/></svg><span></span></div>
+    </section>
+
+    <section class="notes" aria-label="模式详情">
+      <div class="tabs">
+        <button aria-pressed="true" aria-controls="spec">交互规范</button>
+        <button aria-pressed="false" aria-controls="source">参考代码</button>
+      </div>
+      <div id="spec">
+        <h2>手动刷新</h2>
+        <dl>
+          <dt>适用场景</dt><dd>适合手动更新列表或详情，即使内容没有变化，也能确认刷新已完成。后台自动刷新时省略成功提示。</dd>
+          <dt>刷新中</dt><dd>点击后立即让按钮内的图标旋转，保持按钮宽度和原内容不变。请求结束前忽略重复点击。</dd>
+          <dt>刷新成功</dt><dd>先更新内容，再停止旋转并恢复按钮。在页面顶部居中显示带对勾的简短提示，约 2.5 秒后自动消失。</dd>
+          <dt>刷新失败</dt><dd>保留原内容，停止旋转并恢复按钮。说明失败原因和重试方式，需要处理的问题应在页面上持续显示。</dd>
+          <dt>无障碍</dt><dd>保留键盘焦点，向读屏软件播报进度和结果。开启减少动态效果时，用文字代替旋转。</dd>
+        </dl>
+      </div>
+      <div id="source" hidden>
+        <div class="source-head"><h2>原生 JavaScript</h2><button id="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button></div>
+        <p>传入按钮、异步取数函数、渲染函数和提示函数。按钮内的 SVG 通过下方 CSS 旋转。提示函数接收状态和文案，将结果写入带有 role="status" 的区域。</p>
+        <pre tabindex="0"><code></code></pre>
+        <h3>按钮动效</h3>
+        <pre tabindex="0"><code>button[aria-busy="true"] svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  button[aria-busy="true"] svg { animation: none; }
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>交互图鉴</span><a href="../../../LICENSE">MIT License</a></footer>
+
+  <dialog id="viewer" aria-label="展开的刷新演示"></dialog>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">作品目录</h2>
+    <button class="close" aria-label="关闭目录"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <input type="search" aria-label="搜索作品" placeholder="搜索名称、分类或关键词" autofocus>
+    <p hidden>没有匹配的作品，试试「刷新」。</p>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于交互图鉴</h2>
+    <button class="close" aria-label="关闭介绍"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <p>这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。</p>
+    <p>配色卡在本地切换。响应时间和失败结果均为模拟，不会发送网络请求。</p>
+    <a href="../../../LICENSE">MIT License</a>
+  </dialog>
+  <noscript>请开启 JavaScript 后体验刷新演示。</noscript>
+</body>
+</html>
