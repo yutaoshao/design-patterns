@@ -1,0 +1,1 @@
+source.textContent = bindZoomDialog.toString()

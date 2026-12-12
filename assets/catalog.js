@@ -35,6 +35,24 @@ const patterns = [
     category: '数据展示',
     keywords: '表格 横滚 固定列 末列 table scroll sticky',
   },
+  {
+    path: 'dialogs/zoom',
+    title: '弹窗缩放过渡',
+    category: '弹窗与浮层',
+    keywords: '动效 渐显 动画 modal zoom transition',
+  },
+  {
+    path: 'dialogs/backdrop',
+    title: '遮罩点击关闭',
+    category: '弹窗与浮层',
+    keywords: '模态框 点击外部 关闭 mask dismiss backdrop',
+  },
+  {
+    path: 'canvas/pan-zoom',
+    title: '画布缩放与平移',
+    category: '画布与图形',
+    keywords: '放大 拖拽 拖动 平移 滚轮 路线图 海岛 组合 pan zoom',
+  },
 ]
 
 const catalog = document.querySelector('#catalog')

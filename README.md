@@ -16,6 +16,9 @@
 | 操作反馈 | [提交反馈](patterns/feedback/submit-feedback/index.html) | [使用说明和源码](patterns/feedback/submit-feedback/) |
 | 表单与输入 | [输入显隐与清空](patterns/forms/input-visibility/index.html) | [使用说明和源码](patterns/forms/input-visibility/) |
 | 数据展示 | [宽表横滚](patterns/data/wide-table/index.html) | [使用说明和源码](patterns/data/wide-table/) |
+| 弹窗与浮层 | [弹窗缩放过渡](patterns/dialogs/zoom/index.html) | [使用说明和源码](patterns/dialogs/zoom/) |
+| 弹窗与浮层 | [遮罩点击关闭](patterns/dialogs/backdrop/index.html) | [使用说明和源码](patterns/dialogs/backdrop/) |
+| 画布与图形 | [画布缩放与平移](patterns/canvas/pan-zoom/index.html) | [使用说明和源码](patterns/canvas/pan-zoom/) |
 
 ## 如何收录
 
