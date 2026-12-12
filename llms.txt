@@ -23,6 +23,7 @@
 
 ## 操作反馈
 
+- [悬停反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/hover-states/README.md): 我想让鼠标移到文件夹时出现编辑和更多按钮，移到图标时只加深图标，移到蓝色链接时显示虚线和目标地址。 鼠标移入 悬浮高亮 背景加深 按钮阴影 行内操作 显示编辑 更多按钮 图标变深 虚线下划线 文件路径 网址提示 文字按钮 展开箭头 键盘焦点 hover focus-within Hover States
 - [刷新反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/README.md): 我点刷新后，想看到按钮转圈，知道更新真的完成了，失败也能再试一次。 刷新 手动刷新 重新加载 加载 转圈 防重复点击 成功提示 轻提示 loading refresh toast message Refresh Feedback
 - [提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/README.md): 我点保存以后，想知道系统正在处理还是已经保存，出错时也不用重填。 提交 保存 等待 重试 成功 失败 防重复提交 表单 进度 submit success pending Submit Feedback
 

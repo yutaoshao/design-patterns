@@ -243,6 +243,60 @@
 
 ---
 
+# 悬停反馈
+
+> 我想让鼠标移到文件夹时出现编辑和更多按钮，移到图标时只加深图标，移到蓝色链接时显示虚线和目标地址。
+
+- ID：feedback/hover-states
+- 分类：操作反馈
+- 英文名：Hover States
+- 关键词：鼠标移入 悬浮高亮 背景加深 按钮阴影 行内操作 显示编辑 更多按钮 图标变深 虚线下划线 文件路径 网址提示 文字按钮 展开箭头 键盘焦点 hover focus-within
+
+## 适用场景
+
+同一界面里有独立按钮、带快捷操作的列表、正文链接和折叠入口。按目标选择下列规则即可。例如只需要链接预览时，采用链接规则和悬停提示即可。
+
+## 不适用场景
+
+触屏没有稳定的悬停状态，重要操作应常显或提供可点击的入口。错误信息、关键限制和选中状态需要持续可见。
+
+## 交互规范
+
+- **独立按钮** 移入收藏按钮时加深背景并加轻微投影。点击后星标填色，移开后保留收藏状态。
+- **整行操作** 移入或聚焦文件夹时整行高亮，露出编辑和更多图标。预留图标位置，避免文字跳动。
+- **行内图标** 鼠标从行移到图标时保持行背景，只加深目标图标。菜单打开期间保留所属行与触发图标。
+- **正文链接** 蓝色链接悬停或键盘聚焦时出现虚线下划线，停留片刻显示示例路径或目标网址。点击才打开目标。
+- **文字展开** 编辑用时与箭头一起加深，背景保持透明。点击切换详情，箭头方向跟随展开状态。
+- **轻量操作** 标为已读只加深文字。移开恢复常态，点击才更新已读状态。
+
+## 可配置项
+
+主题颜色、行高、阴影和过渡时长。演示默认过渡 150 毫秒，慢放 700 毫秒，提示延迟约 350 毫秒。系统要求减少动态效果时取消过渡。
+
+## 实现约束
+
+使用原生链接和按钮。整行主操作与图标按钮是同级元素，容器用 :focus-within 保持操作可见。保留 :focus-visible 轮廓，为每个图标提供含目标名称的可访问名称。展开按钮同步 aria-expanded 与 aria-controls。文件路径由虚构笔记生成，网页提示取自链接目标，避免暴露本机路径或敏感参数。
+
+## 验收清单
+
+- [ ] 从文件夹移到铅笔再移到更多，行背景稳定，只有当前图标加深，文件夹未切换。
+- [ ] 用 Tab 到达行内操作，Enter 可重命名，Esc 取消。打开更多后移向菜单，原行保持高亮。
+- [ ] 悬停两个蓝色链接，分别看到虚线路径提示和网址提示。移开或按 Esc 后提示消失。
+- [ ] 悬停收藏、编辑用时和标为已读，确认只有收藏出现阴影。点击后分别验证收藏状态、详情显隐和已读文案。
+- [ ] 切换深浅主题、慢放与重置，检查高亮和焦点清晰。减少动态效果时状态立即切换。
+
+## 相关资源
+
+- [可操作演示及 CSS](https://yutaoshao.github.io/design-patterns/patterns/feedback/hover-states/index.html)
+- [交互脚本](https://yutaoshao.github.io/design-patterns/patterns/feedback/hover-states/demo.js)
+- [效果预览](https://yutaoshao.github.io/design-patterns/patterns/feedback/hover-states/preview.png)
+- [基础光标规则](https://yutaoshao.github.io/design-patterns/docs/integration.md)
+- [相关模式 · 悬停提示](https://yutaoshao.github.io/design-patterns/patterns/overlays/tooltip/README.md)
+- [相关模式 · 操作菜单](https://yutaoshao.github.io/design-patterns/patterns/overlays/menu/README.md)
+- [相关模式 · 进度折叠](https://yutaoshao.github.io/design-patterns/patterns/navigation/progress-disclosure/README.md)
+
+---
+
 # 刷新反馈
 
 > 我点刷新后，想看到按钮转圈，知道更新真的完成了，失败也能再试一次。

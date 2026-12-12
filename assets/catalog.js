@@ -24,6 +24,12 @@ const patterns = [
     "keywords": "弹窗 缩放 渐显 动效 动画 按钮展开 收回 模态框 modal zoom transition 我点查看时，希望窗口像从按钮里打开，关掉时再收回去。"
   },
   {
+    "path": "feedback/hover-states",
+    "title": "悬停反馈",
+    "category": "操作反馈",
+    "keywords": "鼠标移入 悬浮高亮 背景加深 按钮阴影 行内操作 显示编辑 更多按钮 图标变深 虚线下划线 文件路径 网址提示 文字按钮 展开箭头 键盘焦点 hover focus-within hover states 我想让鼠标移到文件夹时出现编辑和更多按钮，移到图标时只加深图标，移到蓝色链接时显示虚线和目标地址。"
+  },
+  {
     "path": "feedback/refresh",
     "title": "刷新反馈",
     "category": "操作反馈",

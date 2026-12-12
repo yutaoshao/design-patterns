@@ -31,6 +31,7 @@
 | 数据展示 | [宽表横滚](https://yutaoshao.github.io/design-patterns/patterns/data/wide-table/) | 表格太宽了，我想左右翻看数据，还能一直看见每一行的名字。 | [规范与源码](patterns/data/wide-table/README.md) |
 | 弹窗与浮层 | [遮罩点击关闭](https://yutaoshao.github.io/design-patterns/patterns/dialogs/backdrop/) | 我想点窗口外面的灰色区域就退出，但拖图片时手滑到外面也别关掉。 | [规范与源码](patterns/dialogs/backdrop/README.md) |
 | 弹窗与浮层 | [弹窗缩放过渡](https://yutaoshao.github.io/design-patterns/patterns/dialogs/zoom/) | 我点查看时，希望窗口像从按钮里打开，关掉时再收回去。 | [规范与源码](patterns/dialogs/zoom/README.md) |
+| 操作反馈 | [悬停反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/hover-states/) | 我想让鼠标移到文件夹时出现编辑和更多按钮，移到图标时只加深图标，移到蓝色链接时显示虚线和目标地址。 | [规范与源码](patterns/feedback/hover-states/README.md) |
 | 操作反馈 | [刷新反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/refresh/) | 我点刷新后，想看到按钮转圈，知道更新真的完成了，失败也能再试一次。 | [规范与源码](patterns/feedback/refresh/README.md) |
 | 操作反馈 | [提交反馈](https://yutaoshao.github.io/design-patterns/patterns/feedback/submit-feedback/) | 我点保存以后，想知道系统正在处理还是已经保存，出错时也不用重填。 | [规范与源码](patterns/feedback/submit-feedback/README.md) |
 | 表单与输入 | [表单分组](https://yutaoshao.github.io/design-patterns/patterns/forms/field-group/) | 我关闭一个设置时，想让下面的选项一起停用，重新打开还能接着填写。 | [规范与源码](patterns/forms/field-group/README.md) |

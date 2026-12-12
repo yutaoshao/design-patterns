@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="从左侧文件夹移到编辑图标，再试试右侧的收藏按钮、蓝色链接和编辑记录。"
+    />
+    <title>悬停反馈 · 交互图鉴</title>
+    <link rel="icon" href="../../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../../assets/site.css" />
+    <style id="hover-css">
+      aside h2 {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .intro {
+        padding: 27px 0 24px;
+      }
+      .intro p {
+        margin-top: 8px;
+      }
+      .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: #d7e9e7;
+        border-radius: 17px;
+        padding: clamp(36px, 6vh, 76px) 4%;
+      }
+      .dark .stage {
+        background: #253d41;
+      }
+      .window {
+        width: min(960px, 100%);
+        display: grid;
+        grid-template-columns: 28% 1fr;
+        box-shadow:
+          0 18px 48px -16px #1e494a44,
+          0 3px 12px #15323208;
+        background: var(--panel);
+        border-radius: 17px;
+      }
+      aside {
+        padding: 25px 13px;
+        background: color-mix(in srgb, var(--panel) 96%, #678282);
+        border-radius: 17px 0 0 17px;
+        border-right: 1px solid var(--line);
+      }
+      aside h2 {
+        margin: 0 0 14px 13px;
+      }
+      .folder {
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        padding: 0 7px 0 12px;
+        transition: background var(--speed);
+        margin-bottom: 4px;
+      }
+      .folder:has([aria-current='true']) {
+        background: var(--soft);
+      }
+      .folder:hover,
+      .folder:focus-within,
+      .folder.open {
+        background: color-mix(in srgb, var(--ink) 9%, var(--panel));
+      }
+      .folder .action {
+        color: var(--muted);
+        opacity: 0;
+        pointer-events: none;
+        width: 31px;
+        height: 31px;
+        padding: 0;
+      }
+      .folder:is(:hover, :focus-within, .open) .action {
+        opacity: 0.74;
+        pointer-events: auto;
+      }
+      .folder .action:is(:hover, :focus-visible, [aria-expanded='true']) {
+        color: var(--ink);
+        opacity: 1;
+      }
+      .folder button,
+      .quiet {
+        transition:
+          color var(--speed),
+          opacity var(--speed);
+      }
+      .folder button:hover:not(:disabled),
+      .quiet:hover:not(:disabled) {
+        background: transparent;
+      }
+      .folder .main {
+        justify-content: start;
+        padding: 0;
+        font-size: 15px;
+        height: 43px;
+        min-width: 0;
+        flex: 1;
+        gap: 10px;
+        position: relative;
+      }
+      .main:before {
+        content: '';
+        position: absolute;
+        inset: 0 0 0 -12px;
+      }
+      .main span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .main svg {
+        flex-shrink: 0;
+      }
+      .folder .action svg {
+        width: 17px;
+        stroke-width: 1.9;
+      }
+      article {
+        min-width: 0;
+        padding: 27px 36px;
+      }
+      .row,
+      .feedback,
+      .choices {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .row {
+        justify-content: space-between;
+      }
+      article h2 {
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+      #cover {
+        width: 100%;
+        height: clamp(105px, 15vh, 185px);
+        display: block;
+        margin: 17px 0 16px;
+        border-radius: 10px;
+      }
+      article p {
+        font-size: 16px;
+        color: var(--ink);
+        line-height: 1.9;
+        margin-top: 5px;
+      }
+      article a {
+        color: #216bae;
+        text-decoration: none;
+        transition: color var(--speed);
+      }
+      .dark article a {
+        color: #91caff;
+      }
+      article a:hover,
+      article a:focus-visible {
+        color: #165b9a;
+        text-decoration: underline dashed 1px;
+        text-underline-offset: 5px;
+      }
+      .dark article a:is(:hover, :focus-visible) {
+        color: #b7ddff;
+      }
+      :root {
+        --speed: 150ms;
+      }
+      :root.slow {
+        --speed: 700ms;
+      }
+      .quiet {
+        background: transparent;
+        color: var(--muted);
+        padding: 0 2px;
+        font-weight: 400;
+        font-size: 15px;
+      }
+      .quiet:is(:hover, :focus-visible) {
+        color: var(--ink);
+      }
+      #record {
+        margin-top: 12px;
+        gap: 6px;
+      }
+      #record svg {
+        width: 16px;
+        transition: transform var(--speed);
+      }
+      #record[aria-expanded='true'] svg {
+        transform: rotate(90deg);
+      }
+      #history {
+        padding: 7px 0 3px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #history p {
+        font-size: 14px;
+        color: inherit;
+        margin: 0;
+      }
+      #star {
+        border: 1px solid var(--line);
+        transition:
+          background var(--speed),
+          box-shadow var(--speed),
+          transform var(--speed);
+      }
+      #star:hover {
+        background: var(--soft);
+        box-shadow: 0 2px 5px #142a361a;
+      }
+      #star:active {
+        transform: scale(0.96);
+        box-shadow: none;
+      }
+      #star[aria-pressed='true'] svg {
+        fill: #f2be50;
+        stroke: #a57318;
+      }
+      .feedback {
+        font-size: 14px;
+        padding: 17px 2px;
+        justify-content: space-between;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+      #live b {
+        color: var(--ink);
+        font-weight: 600;
+        margin-right: 12px;
+      }
+      #slow[aria-pressed='true'] {
+        background: var(--soft);
+        color: var(--accent);
+      }
+      #tip,
+      #more {
+        position: fixed;
+        z-index: 5;
+      }
+      #tip {
+        font-size: 14px;
+        border-radius: 19px;
+        background: #141417;
+        color: white;
+        padding: 7px 15px;
+        box-shadow: 0 5px 16px #16152624;
+        max-width: 85vw;
+        overflow-wrap: anywhere;
+      }
+      #more {
+        background: var(--panel);
+        border-radius: 13px;
+        padding: 6px;
+        box-shadow:
+          0 6px 25px #1118272b,
+          0 0 0 1px #82909933;
+      }
+      #more button {
+        display: flex;
+        width: 165px;
+        justify-content: flex-start;
+        gap: 12px;
+        font-size: 15px;
+      }
+      #rename {
+        width: 100%;
+        margin: 5px 0;
+        padding: 6px;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        font: inherit;
+        cursor: text;
+      }
+      #preview {
+        width: 465px;
+      }
+      #preview button {
+        margin-top: 20px;
+        float: right;
+      }
+      #notice {
+        min-height: 24px;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      #viewer .stage {
+        flex: 1;
+        border-radius: 0;
+      }
+      #viewer .feedback {
+        padding-inline: 24px;
+      }
+      .feedback {
+        border-top: 1px solid var(--line);
+      }
+      #notice:empty {
+        display: none;
+      }
+      @media (hover: none) {
+        .folder .action {
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+    </style>
+    <script defer src="../../overlays/tooltip/tooltip.js"></script>
+    <script defer src="../../../assets/site.js"></script>
+    <script defer src="../../../assets/catalog.js"></script>
+    <script defer src="demo.js"></script>
+    <link rel="alternate" type="text/markdown" href="README.md">
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2.5" />
+        <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+      </symbol>
+      <symbol id="shrink" viewBox="0 0 24 24">
+        <path d="M10 4v6H4m10-6v6h6m0 4h-6v6m-4 0v-6H4" />
+      </symbol>
+      <symbol id="adjust" viewBox="0 0 24 24">
+        <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+        <circle cx="9" cy="7" r="3" />
+        <circle cx="15" cy="17" r="3" />
+      </symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18" />
+      </symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7" /></symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path
+          d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"
+        />
+      </symbol>
+      <symbol id="pen" viewBox="0 0 24 24">
+        <path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4" />
+      </symbol>
+      <symbol id="dots" viewBox="0 0 24 24">
+        <path stroke-width="3.5" d="M4 12h.1M12 12h.1M20 12h.1" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7" /></symbol>
+      <symbol id="pinIcon" viewBox="0 0 24 24">
+        <path d="M15 3l6 6-3 1-5 5-1 5-8-8 5-1 5-5zM8 16l-5 5" />
+      </symbol>
+      <symbol id="starIcon" viewBox="0 0 24 24">
+        <path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.3-6 3.3 1-7-5-5 7-1z" />
+      </symbol>
+    </svg>
+
+    <header class="wrap">
+      <a class="brand" href="../../../index.html"
+        ><img
+          src="../../../assets/mark.svg"
+          width="36"
+          height="36"
+          alt=""
+        />交互图鉴</a
+      >
+      <nav aria-label="主导航">
+        <button data-open="catalog">
+          <svg aria-hidden="true"><use href="#grid" /></svg>作品目录
+        </button>
+        <button data-open="about">关于图鉴</button>
+        <span class="divider"></span>
+        <button id="theme" aria-label="切换到深色模式" title="切换到深色模式">
+          <svg aria-hidden="true"><use href="#moon" /></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>悬停反馈 <span lang="en">Hover States</span></h1>
+          <p>
+            从左侧文件夹移到编辑图标，再试试右侧的收藏按钮、蓝色链接和编辑记录。
+          </p>
+        </div>
+        <button class="outline" id="copy-spec">
+          <svg aria-hidden="true"><use href="#copy" /></svg>复制规范
+        </button>
+      </div>
+
+      <section id="demo" aria-label="悬停反馈演示">
+        <div class="stage">
+          <button id="expand-demo" aria-label="展开演示" title="展开演示">
+            <svg aria-hidden="true"><use href="#expand" /></svg>
+          </button>
+          <div class="window">
+            <aside>
+              <h2>笔记目录</h2>
+              <div id="folders"></div>
+            </aside>
+            <article>
+              <div class="row">
+                <h2 id="title"></h2>
+                <button
+                  id="star"
+                  data-kind="按钮背景"
+                  data-note="背景加深，轻微投影。按下时按钮稍微收缩。"
+                ></button>
+              </div>
+              <svg
+                id="cover"
+                viewBox="0 0 600 132"
+                preserveAspectRatio="xMidYMid slice"
+                role="img"
+                aria-label="海湾落日插画"
+              >
+                <defs>
+                  <linearGradient id="sky" x2="0" y2="1">
+                    <stop stop-color="#bfe2de" />
+                    <stop offset="1" stop-color="#fff1cf" />
+                  </linearGradient>
+                </defs>
+                <path fill="url(#sky)" d="M0 0h600v132H0z" />
+                <circle cx="428" cy="56" r="32" fill="#ff895f" />
+                <path
+                  fill="#92c9bd"
+                  d="M0 55Q120 6 245 68T480 65Q544 42 600 47V132H0"
+                />
+                <path
+                  fill="#55a69e"
+                  d="M0 40Q105 38 218 84T440 90Q570 59 600 75V132H0"
+                />
+                <path
+                  fill="#287a78"
+                  d="M0 82Q113 59 237 102T476 92Q550 81 600 100V132H0"
+                />
+                <path fill="#184857" d="M0 85Q210 147 384 112T600 114V132H0" />
+              </svg>
+              <p id="intro"></p>
+              <p>
+                随手记在
+                <a
+                  id="local"
+                  href="#preview"
+                  data-kind="文件链接"
+                  data-note="虚线下划线，停留后显示示例路径。"
+                ></a
+                >，配色参考了
+                <a
+                  href="../../../index.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-kind="网页链接"
+                  data-note="停留后显示实际网址，点击在新标签页打开。"
+                  id="web"
+                  >交互图鉴</a
+                >。
+              </p>
+              <div class="row">
+                <button
+                  id="record"
+                  class="quiet"
+                  aria-expanded="false"
+                  aria-controls="history"
+                  data-kind="文字展开"
+                  data-note="只有文字与箭头加深，点击后箭头旋转。"
+                >
+                  编辑用时 7 分 9 秒<svg><use href="#arrow" /></svg>
+                </button>
+                <button
+                  class="quiet"
+                  id="read"
+                  data-kind="轻量文字按钮"
+                  data-note="只加深文字，不出现背景色块。"
+                >
+                  标为已读
+                </button>
+              </div>
+              <div id="history" hidden>
+                <p>整理笔记　4 分 26 秒</p>
+                <p>补充配色　2 分 43 秒</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="feedback">
+          <div id="live"></div>
+          <div class="choices">
+            <button id="slow" aria-pressed="false">慢放反馈</button
+            ><button id="reset">重置</button>
+          </div>
+        </div>
+        <div role="status" id="notice"></div>
+
+        <div id="more" hidden>
+          <button id="pin"></button
+          ><button id="change">
+            <svg><use href="#pen" /></svg>重命名
+          </button>
+        </div>
+        <div id="tip" role="tooltip" hidden></div>
+        <dialog id="preview" aria-labelledby="fileTitle">
+          <h2 id="fileTitle"></h2>
+          <p id="content"></p>
+          <button class="outline" id="done">关闭</button>
+        </dialog>
+        <div class="toast" role="status" aria-atomic="true">
+          <svg aria-hidden="true"><use href="#tick" /></svg><span></span>
+        </div>
+      </section>
+
+      <section class="notes" aria-label="模式详情">
+        <div class="tabs">
+          <button aria-pressed="true" aria-controls="spec">交互规范</button>
+          <button aria-pressed="false" aria-controls="source">参考代码</button>
+        </div>
+        <div id="spec">
+          <h2>悬停反馈</h2>
+          <dl>
+            <dt>独立按钮</dt><dd>移入收藏按钮时加深背景并加轻微投影。点击后星标填色，移开后保留收藏状态。</dd>
+            <dt>整行操作</dt><dd>移入或聚焦文件夹时整行高亮，露出编辑和更多图标。预留图标位置，避免文字跳动。</dd>
+            <dt>行内图标</dt><dd>鼠标从行移到图标时保持行背景，只加深目标图标。菜单打开期间保留所属行与触发图标。</dd>
+            <dt>正文链接</dt><dd>蓝色链接悬停或键盘聚焦时出现虚线下划线，停留片刻显示示例路径或目标网址。点击才打开目标。</dd>
+            <dt>文字展开</dt><dd>编辑用时与箭头一起加深，背景保持透明。点击切换详情，箭头方向跟随展开状态。</dd>
+            <dt>轻量操作</dt><dd>标为已读只加深文字。移开恢复常态，点击才更新已读状态。</dd>
+          </dl>
+        </div>
+        <div id="source" hidden>
+          <div class="source-head">
+            <h2>悬停样式 · CSS</h2>
+            <button id="copy-code">
+              <svg aria-hidden="true"><use href="#copy" /></svg>复制代码
+            </button>
+          </div>
+          <p>
+            示例使用站点的主题变量。行内图标同时响应鼠标悬停和键盘聚焦。<a
+              href="demo.js"
+              >查看交互脚本</a
+            >
+          </p>
+          <pre tabindex="0"><code></code></pre>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>交互图鉴</span><a href="../../../LICENSE">MIT License</a>
+    </footer>
+
+    <dialog id="viewer" aria-label="展开的笔记演示"></dialog>
+    <dialog id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">作品目录</h2>
+      <button class="close" aria-label="关闭目录">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <input
+        type="search"
+        aria-label="搜索作品"
+        placeholder="搜索名称、分类或关键词"
+        autofocus
+      />
+      <p hidden>没有匹配的作品，试试其他关键词。</p>
+    </dialog>
+    <dialog id="about" aria-labelledby="about-title">
+      <h2 id="about-title">关于交互图鉴</h2>
+      <button class="close" aria-label="关闭介绍">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <p>
+        这是一本可以亲手试的个人交互设计作品集。每件作品记录一个操作细节，附上交互规范和可复用的代码。
+      </p>
+      <p>笔记为虚构示例，可离线体验。</p>
+      <a href="../../../LICENSE">MIT License</a>
+    </dialog>
+    <noscript>请开启 JavaScript 后体验笔记演示。</noscript>
+  </body>
+</html>
